@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>يوم الضاد | الثانوية الرابعة والثلاثون بعد المئة</title>
+<meta name="description" content="صفحة تفاعلية لمنسوبات المدرسة في اليوم العالمي للغة العربية">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=Readex+Pro:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --night:#B08C6A; --night2:#9C7A5A; --ink:#7E5E42;
+  --gold:#1A120B; --gold2:#4A3020; --teal:#5A3A22; --rose:#8E2E1F;
+  --paper:#1A120B; --soft:rgba(26,18,11,.74); --cream:#EFE3CE;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Readex Pro",sans-serif;background:var(--night);color:var(--paper);line-height:1.8;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .25 0 0 0 0 .16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+body::before{content:"";position:fixed;inset:0;z-index:-1;opacity:.1;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%231A120B' stroke-width='1.2'%3E%3Cpath d='M40 6 50 30 74 40 50 50 40 74 30 50 6 40 30 30Z'/%3E%3Crect x='22' y='22' width='36' height='36' transform='rotate(45 40 40)'/%3E%3Crect x='22' y='22' width='36' height='36'/%3E%3C/g%3E%3C/svg%3E")}
+a{color:var(--gold)}
+.wrap{max-width:980px;margin:auto;padding:0 20px}
+
+/* شريط رسمي */
+.official{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;font-size:.78rem;color:var(--soft);border-bottom:1px solid rgba(26,18,11,.18)}
+.official b{color:var(--gold);font-weight:600}
+
+/* البطل */
+.hero{position:relative;min-height:92vh;display:grid;place-items:center;text-align:center;overflow:hidden;padding:40px 20px}
+#rain{position:absolute;inset:0;pointer-events:none}
+.hero-inner{position:relative;z-index:2}
+.dhad{font-family:"Aref Ruqaa",serif;font-size:clamp(9rem,38vw,17rem);line-height:1.3;padding:0 .2em;color:transparent;
+  background:#1A120B;-webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 6px 0 rgba(239,227,206,.35));animation:breathe 5s ease-in-out infinite}
+@keyframes breathe{50%{transform:translateY(-6px)}}
+.kicker{font-size:.85rem;color:var(--teal);margin-bottom:6px}
+.hero h1{font-family:"Aref Ruqaa",serif;font-size:clamp(2.2rem,8vw,4rem);font-weight:700;line-height:1.3}
+.hero p{max-width:560px;margin:14px auto 0;color:var(--soft);font-size:1.05rem}
+.date-pill{display:inline-block;margin-top:22px;border:1px solid var(--gold);border-radius:40px;padding:8px 22px;color:var(--gold);font-weight:600}
+.scroll-cue{margin-top:34px;font-size:.85rem;color:var(--soft);animation:bob 2s infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* الأقسام */
+section{padding:70px 0}
+.sec-head{text-align:center;margin-bottom:34px}
+.sec-num{font-family:"Aref Ruqaa";color:var(--teal);font-size:1.1rem}
+.sec-head h2{font-family:"Aref Ruqaa",serif;font-size:clamp(2rem,6vw,2.8rem);color:var(--gold);line-height:1.4}
+.sec-head p{color:var(--soft);max-width:560px;margin:6px auto 0}
+
+/* الآية */
+.ayah{text-align:center;padding:60px 20px;background:linear-gradient(180deg,transparent,rgba(90,58,34,.08),transparent)}
+.ayah q{font-family:"Amiri",serif;font-size:clamp(1.7rem,5.5vw,2.6rem);quotes:none;line-height:2;display:block}
+.ayah small{display:block;color:var(--teal);margin-top:6px}
+
+/* الأبجدية */
+.letters{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;max-width:620px;margin:auto}
+.letters button{aspect-ratio:1;border:1px solid rgba(26,18,11,.3);background:rgba(239,227,206,.35);color:var(--paper);
+  font-family:"Aref Ruqaa";font-size:clamp(1.5rem,6vw,2.2rem);border-radius:14px;cursor:pointer;transition:.25s}
+.letters button:hover,.letters button.on{background:#1A120B;color:var(--cream);transform:translateY(-3px) rotate(-3deg)}
+.letters button.seen{border-color:var(--teal)}
+.word-box{max-width:620px;margin:22px auto 0;min-height:130px;border-radius:22px;padding:22px;text-align:center;
+  background:var(--cream);border:1px solid rgba(26,18,11,.25);box-shadow:0 14px 30px rgba(60,40,20,.25)}
+.word-box .w{font-family:"Amiri";font-size:2.4rem;color:var(--gold);font-weight:700;line-height:1.5}
+.word-box .m{color:var(--soft);font-size:1.05rem}
+.progress{text-align:center;margin-top:10px;font-size:.85rem;color:var(--teal)}
+
+/* المسابقة */
+.quiz{max-width:640px;margin:auto;background:var(--cream);color:#1A120B;border-radius:26px;padding:28px 24px;position:relative;box-shadow:0 30px 60px rgba(60,40,20,.35)}
+.quiz .bar{height:6px;background:#e4d8bd;border-radius:9px;overflow:hidden;margin-bottom:18px}
+.quiz .bar i{display:block;height:100%;width:0;background:var(--teal);transition:.4s}
+.q-tag{display:inline-block;font-size:.78rem;background:#1A120B;color:var(--cream);border-radius:20px;padding:2px 12px}
+.q-text{font-family:"Amiri";font-size:1.6rem;font-weight:700;margin:12px 0 16px;line-height:1.7}
+.opts{display:grid;gap:10px}
+.opts button{font-family:"Amiri";font-size:1.35rem;text-align:right;padding:12px 18px;border-radius:14px;border:2px solid #d9cba9;background:#fff;cursor:pointer;color:#1A120B;transition:.2s}
+.opts button:hover{border-color:var(--ink)}
+.opts button.ok{background:#d6f3ee;border-color:var(--teal)}
+.opts button.no{background:#fbe1dc;border-color:var(--rose)}
+.why{margin-top:14px;font-size:.98rem;padding:12px 16px;border-radius:12px;background:#efe5cf;display:none}
+.next{margin-top:16px;width:100%;padding:13px;border:0;border-radius:14px;background:#1A120B;color:var(--cream);font-family:inherit;font-size:1.05rem;font-weight:600;cursor:pointer;display:none}
+.result{text-align:center}
+.result .big{font-family:"Aref Ruqaa";font-size:4rem;color:var(--ink)}
+
+/* قل ولا تقل */
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.flip{perspective:900px;height:190px;cursor:pointer}
+.flip-in{position:relative;width:100%;height:100%;transition:transform .6s;transform-style:preserve-3d}
+.flip.on .flip-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.front{background:rgba(142,46,31,.08);border:1px dashed var(--rose)}
+.front .lbl{color:var(--rose);font-size:.8rem}
+.front .t{font-family:"Amiri";font-size:1.45rem;text-decoration:line-through;text-decoration-color:var(--rose)}
+.front .hint{font-size:.75rem;color:var(--soft);margin-top:6px}
+.back{transform:rotateY(180deg);background:rgba(90,58,34,.13);border:1px solid var(--teal)}
+.back .lbl{color:var(--teal);font-size:.8rem}
+.back .t{font-family:"Amiri";font-size:1.45rem;color:var(--gold);font-weight:700}
+.back .e{font-size:.82rem;color:var(--soft);line-height:1.6;margin-top:4px}
+
+/* التحديات */
+.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:22px;flex-wrap:wrap}
+.tabs button{font-family:inherit;font-size:1rem;padding:9px 22px;border-radius:40px;border:1px solid var(--gold);background:none;color:var(--gold);cursor:pointer}
+.tabs button.on{background:#1A120B;color:var(--cream);font-weight:700}
+.ch-list{max-width:640px;margin:auto;display:grid;gap:10px;list-style:none}
+.ch-list li{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:rgba(239,227,206,.4);border:1px solid rgba(26,18,11,.12);cursor:pointer;transition:.25s}
+.ch-list li .box{flex:none;width:28px;height:28px;border-radius:9px;border:2px solid var(--teal);display:grid;place-items:center;margin-top:2px;color:var(--cream);font-weight:700}
+.ch-list li.done{background:rgba(90,58,34,.12)}
+.ch-list li.done .box{background:var(--teal)}
+.ch-list li.done .box::after{content:"✓"}
+.ch-list strong{color:var(--gold);display:block}
+
+/* البيت */
+.poem{text-align:center;padding:50px 20px}
+.poem .bayt{font-family:"Amiri";font-size:clamp(1.35rem,4.6vw,2rem);display:flex;justify-content:center;gap:clamp(18px,6vw,60px);flex-wrap:wrap;line-height:2}
+.poem small{color:var(--soft)}
+
+/* البطاقة */
+.maker{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:center}
+.maker label{display:block;font-size:.9rem;color:var(--soft);margin:12px 0 6px}
+.maker input,.maker select{width:100%;padding:12px 14px;border-radius:14px;border:1px solid rgba(26,18,11,.4);background:rgba(239,227,206,.5);color:var(--paper);font-family:inherit;font-size:1rem}
+.maker select option{color:#000}
+.btn{display:inline-block;margin-top:18px;padding:13px 26px;border-radius:40px;border:0;background:#1A120B;color:var(--cream);font-family:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+#card{width:100%;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.4)}
+
+/* التذييل */
+footer{margin-top:40px;padding:50px 20px 60px;border-top:1px solid rgba(26,18,11,.2);text-align:center}
+.sign-row{display:flex;justify-content:center;gap:clamp(30px,12vw,140px);flex-wrap:wrap;margin-top:18px}
+.sign-row div{min-width:200px}
+.sign-row .role{color:var(--teal);font-size:.85rem}
+.sign-row .name{font-family:"Aref Ruqaa";font-size:1.6rem;color:var(--gold)}
+.sign-row img{height:70px;display:block;margin:6px auto 0}
+.foot-note{margin-top:26px;font-size:.8rem;color:var(--soft)}
+
+.reveal{opacity:0;transform:translateY(30px);transition:1s}
+.reveal.in{opacity:1;transform:none}
+@media(max-width:720px){.maker{grid-template-columns:1fr}.official{flex-direction:column;text-align:center}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.side-band{position:absolute;top:0;bottom:0;right:0;width:clamp(70px,16vw,150px);background:rgba(74,48,32,.22);overflow:hidden;z-index:1;display:flex;flex-direction:column;align-items:center;font-family:"Aref Ruqaa";color:rgba(26,18,11,.38);font-size:clamp(2.4rem,9vw,4.4rem);line-height:1.05;animation:drift 40s linear infinite}
+@keyframes drift{to{transform:translateY(-50%)}}
+.audio-btn{position:fixed;left:16px;bottom:16px;z-index:50;width:54px;height:54px;border-radius:50%;border:0;background:#1A120B;color:var(--cream);font-size:1.3rem;cursor:pointer;box-shadow:0 8px 20px rgba(40,25,10,.4);display:grid;place-items:center}
+.audio-btn.playing::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #1A120B;animation:pulse 1.6s infinite}
+@keyframes pulse{to{transform:scale(1.35);opacity:0}}
+.hero-inner{padding-left:0}
+@media(max-width:720px){.hero-inner{margin-right:clamp(70px,16vw,150px)}}
+</style>
+</head>
+<body>
+
+<div class="official">
+  <span>المملكة العربية السعودية · وزارة التعليم · <b>إدارة تعليم الرياض</b></span>
+  <span><b>الثانوية الرابعة والثلاثون بعد المئة</b> · الفصل الدراسي الأول ١٤٤٨هـ</span>
+</div>
+
+<header class="hero">
+  <canvas id="rain"></canvas>
+  <div class="side-band" aria-hidden="true"><span>ض</span><span>ا</span><span>د</span><span>ل</span><span>غ</span><span>ة</span><span>ع</span><span>ر</span><span>ب</span><span>ي</span><span>ة</span><span>ق</span><span>ث</span><span>ر</span><span>ط</span><span>ك</span><span>ش</span><span>ص</span><span>ن</span><span>ت</span><span>ي</span><span>ض</span><span>ا</span><span>د</span><span>ل</span><span>غ</span><span>ة</span><span>ع</span><span>ر</span><span>ب</span><span>ي</span><span>ة</span><span>ق</span><span>ث</span><span>ر</span><span>ط</span><span>ك</span><span>ش</span><span>ص</span><span>ن</span><span>ت</span><span>ي</span><span>ض</span><span>ا</span><span>د</span><span>ل</span><span>غ</span><span>ة</span><span>ع</span><span>ر</span><span>ب</span><span>ي</span><span>ة</span><span>ق</span><span>ث</span><span>ر</span><span>ط</span><span>ك</span><span>ش</span><span>ص</span><span>ن</span><span>ت</span><span>ي</span></div>
+  <div class="hero-inner">
+    <div class="kicker">اليوم العالمي للغة العربية</div>
+    <div class="dhad">ض</div>
+    <h1>حرفٌ واحد… وهويّةُ أمّة</h1>
+    <p>ثمانيةٌ وعشرون حرفًا حملت القرآنَ الكريم، وكتبت تاريخنا، وتنطق كلَّ يومٍ بأحلامنا. هذه صفحتُكِ لتحتفي بلغتكِ: تكتشفين، وتتحدّين، وتصنعين بطاقتك.</p>
+    <div class="date-pill">١٨ ديسمبر · يوم الضاد</div>
+    <div class="scroll-cue">اسحبي للأسفل ↓</div>
+  </div>
+</header>
+
+<div class="ayah reveal">
+  <q>﴿إِنَّا أَنزَلْنَاهُ قُرْآنًا عَرَبِيًّا لَّعَلَّكُمْ تَعْقِلُونَ﴾</q>
+  <small>سورة يوسف، الآية ٢</small>
+</div>
+
+<main class="wrap">
+
+<section id="abjad" class="reveal">
+  <div class="sec-head">
+    <div class="sec-num">المحطة الأولى</div>
+    <h2>أبجديّة الجمال</h2>
+    <p>المسي أيَّ حرف، واكتشفي كلمةً فصيحةً نادرةً تبدأ به. هل تجمعين الحروف كلها؟</p>
+  </div>
+  <div class="letters" id="letters"></div>
+  <div class="word-box" id="wordBox"><div class="w">؟</div><div class="m">اختاري حرفًا لتظهر كنوزه</div></div>
+  <div class="progress" id="prog">اكتشفتِ ٠ من ٢٨</div>
+</section>
+
+<section id="quiz" class="reveal">
+  <div class="sec-head">
+    <div class="sec-num">المحطة الثانية</div>
+    <h2>ميزانُ الضاد</h2>
+    <p>عشرة أسئلة في الإملاء والنحو والبلاغة، وبعد كل إجابة سرُّ القاعدة.</p>
+  </div>
+  <div class="quiz" id="quizBox"></div>
+</section>
+
+<section id="say" class="reveal">
+  <div class="sec-head">
+    <div class="sec-num">المحطة الثالثة</div>
+    <h2>قُلْ… ولا تَقُلْ</h2>
+    <p>أخطاءٌ شائعة على ألسنتنا. اقلبي البطاقة لتري الصواب وعلّته.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<div class="poem reveal">
+  <div class="bayt"><span>أنا البحرُ في أحشائهِ الدُّرُّ كامنٌ</span><span>فهل سألوا الغوّاصَ عن صَدَفاتي</span></div>
+  <small>حافظ إبراهيم، على لسان اللغة العربية</small>
+</div>
+
+<section id="challenge" class="reveal">
+  <div class="sec-head">
+    <div class="sec-num">المحطة الرابعة</div>
+    <h2>تحدّي الضاد للمدرسة كلها</h2>
+    <p>لكلٍّ منّا تحدّيه. اختاري فئتكِ وأنجزي التحدّيات خلال يوم الضاد.</p>
+  </div>
+  <div class="tabs" id="tabs">
+    <button data-k="s" class="on">الطالبات</button>
+    <button data-k="t">المعلمات</button>
+    <button data-k="a">الإداريات</button>
+  </div>
+  <ul class="ch-list" id="chList"></ul>
+</section>
+
+<section id="card-maker" class="reveal">
+  <div class="sec-head">
+    <div class="sec-num">المحطة الأخيرة</div>
+    <h2>بطاقتي في يوم الضاد</h2>
+    <p>اكتبي اسمك واختاري كلمتك المفضلة، واحفظي بطاقتك أو شاركيها.</p>
+  </div>
+  <div class="maker">
+    <div>
+      <label for="nm">اسمكِ</label>
+      <input id="nm" maxlength="28" placeholder="مثال: الجوهرة رازن">
+      <label for="role">صفتكِ</label>
+      <select id="role"><option>طالبة</option><option>معلمة</option><option>إدارية</option></select>
+      <label for="fav">كلمتكِ المفضلة من الضاد</label>
+      <select id="fav"></select>
+      <button class="btn" id="save">احفظي بطاقتي</button>
+    </div>
+    <canvas id="card" width="1080" height="1350"></canvas>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div style="font-family:'Aref Ruqaa';font-size:1.5rem;color:var(--gold)">الثانوية الرابعة والثلاثون بعد المئة</div>
+  <div style="color:var(--soft);font-size:.9rem">إدارة تعليم الرياض · الفصل الدراسي الأول ١٤٤٨هـ</div>
+  <div class="sign-row">
+    <div><div class="role">إعداد المعلمة</div><div class="name">الجوهرة رازن</div><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAbUAAACiCAYAAADGDlNKAAAvxUlEQVR4Xu2dBxg1WVGma1ZdRddFRVAJgiCSJAkLmBYkiEhSkgqDBEHAEUUXIywgIpIEDCBZoiBIFEQZx4QogqhI0gVEHZEFVlxlUVnWxee9nGJ67nSfOt19Otzu732e+/z/zH9D377dp05VfVV1xsUvdkUTQgghtsB/2MKXEEIIIUBGTQghxGaQURNCCLEZZNSEEEJsBhk1IYQQm+FTN/NNhBDwH83s3mZ2mZQz57//f/r//8fMPtPM/tXM/s7MftvM3qDTJraEjJoQ24CoC/U5DzWz2/b4Sg8ws980s38ysw+Y2f/q8VohVscZqlMTYhPcw8yeOvKbnG1mXz/yPYRYFHlqQmwDjNpYbmJmv29mrzeznzGzvxr7hmKT/Fcz+1Iz+39m9qEU5r54Cms/M/ON/7OZXdLM3j7lWZFRE+L0uZ2ZXbfS1/hKs8Pja8zsfsnIidPmc1KO9QtTbjUHOVjyrtgGcrGEtT8j/fl/zeyGZvYtmTf4KjN7Tfqcz0+Gj5A27/GtZvZlacNETpfPwSiCf97/TmHwPx96yhV+FOK0uYaZ/cmEX+HbzOwFE76/GE5Tvc7fMUI84PPM7GpmdoMUUmajciq8z8yeZmZPNLP/2TDEGNUQGTUhTht2zudM/BWeYGaPUThycfC48Hb+U/J4vjwZLzdmbtjcqH3R4kc8jvcmrw2PDoP2x2b2eDP709zbLhl+RKmFq0qclQP2HQZuag5+OI6beC4PXodqi/g/Ci7+3f/N34t/++dx51eIVUKYMOJjZvZp0ZMynGV2yKM8Oy0q3F+iPqxrlGKQr2p2mmeNY2HnN7hZ/Y9dLZcwOzycqybPE8NGztdtxvmY26jhEpMoZHd5/6MDrsH705v4zoX4MDFaYrwvM7O/TK6su+3Nk8KN2jSuOajzcekzF5sMplgCdu7XDj74Pmb2iymnwfXNtc+f5Dt+w8wuV3jgLCiPNrMvNrMHpg2kGAbrIGsv6xMP1g9yTbcxszPN7CLD3nYXXNrMHmd2EKb8YNs3njP8yO4D4/IlGzj1GE9UPhjM66UiVnYPQszNQ8zswZkPvbyZvavj37kn8fQwjiwUpbzKzG7VtVMWrRA1YgNyR7ODsOeiOk+joR7zJcfvMpdRw22mKPT6o7/Genlp6tLAAoGxc2+QXRh/984O7h0SEpUhFGOJcmpXMitSkn1/8sA+t/CAnp+8itYQ0E5BmIHRYg3AGyb6w30PeLhsIErP79J8OB0Ax49CkTWtKUTBSPMdWd88yuXrHFEA/p1oFv+OZ8r3v1DlL/WmtkjFXOHHR1WUHK+Vbx5wYCR8X5kuCm4ELg5Cm/A3DbmrEF0Q/s7hi2rEY1P0gZDOD0VPNjuoIv/I7PC6PYI8ngf3MLl8wods3NlEnBofTeILjBcpGlI1iDJ8Y841RNqIkB/6BTx/Wq55ro/zgBHDgPEcjJgbQ9Yz/h1RC4btOum94LNGnqhrtb1+Lk+NmoMrjPwCe4NdCAaPhYNiWHY9XChFslaxG77BzF6d+bY3Sm2w+kBIHUn1VYIXvTmJF1jUtwSLuQvOHL/3WNxRIH632SG/szYQBdH2jFQPBso9KTY/iPJ8k+P6ARfaIZ3n7xg2Hs3NELm+HzY75FVRJNIzlE03YKgoG2gKOubiI2lTcT7m8tSw7DJq/WAX4jsRFo+/beyc/szMftXMfrffW4oNwo45R6QmboNN1C3Sjv3qmTfn3x6eFvitgOqQBRzjhUFwOTlrJYbuymarlsqjcmVTwrFS4OxhUC+i9tAoHpQ3uua78cDoYdDwtPCuuLZ43X9p/LgYrzut5Mf+nrbjmMtT+y6zQ63LlLhsmT/5gc6Y8sNWALuUZ6Swgce08eao4VBT2v1Avvp3Ml/3ecnwDGlNdLEUKbhUcDrvlkKXa4KFmVAYCzdeCIsz/33ZFCrzDb2H2PgTA/awE8p77ZnvSOvfBZjLqAEJVG6w2qDEekryZHCZvY6NXVZTpMEFy4OdChc6OxWey3M4Nm5M599SnPxUkrpNfiEVyhJ6YOfliXwZum1Crefrgq+GiIkQ0hDwXFCYRbmisZ1HPKcczXhsRpfce2qW6Hg91zemjhp4KoTK8FjX7mWJMt5mZl/RlYqZ06gBSWhisMSka9Zi/FZS57gbjcFCXfg/0oO8VC7uz+J/1+R28xqSoRg71Ey0IfIQjsfZm3Vw3DQYU96Dz2DnvHTZwj+mG9kNPAbtRxWu3CR4JAgUKJDu4h/StT0UkvyUsLQm5hv89+TptIEi7puSYeF65F4hwoAxY4HCeLpCOEfTw/JaL/9/Hk47xc2o6ObjqdaScCgqzBcmIUsrcxs1h90l3QkIBcwRJsToUWjKRc+N5HJUThJxZ0IzGMEaIgxuXgrLXdaKjJf4vO8m5/i+bZDg9RICcia/p7toUxB2zuW/7pLuuTYIM2IcUfL5PcB/e3cLhF4YpJI5bdTMuYwbY8M9xj1HnueWmzrjojYYL64/rhv/k2uPHCcagiKWMmrATcOD7gTccEvyziRTpfOCS1m95Zb3U/MbtPnfGMeuwlYPhfIcdqOunmrWq7GIMDLkO83s02c+Aezsfy2FYT3vINYJ15CXejhslPzmJ+T2ioIQ4fcl8QdGjEUDUQAbS7rxE5VwjwcjtHS0QWwLygZYK7mWvYsK1xvXLtPXn9uYws71504AXv3xtZ9lSaPmYNjIaRG+A/5kkV86hIDgpBmrR1VErs2l9Rwnu1B6kKEA48T7+IQ+BanenNQVR95Cx0MzLF4MbpxCPsx3ZGFDTcnmgotLrAcUaOTCqO3huvNcMB4URddcKywSXCulvR0RGHl9ENfzp6zn64oJeW2S+vs6C811yssYmk2RvYeuKyibxqaL5sao2ZuXHD9rDe/lilLg+iVahpinCmswam0QsqMOhLYyvhulpc9SobsIxCr8MD4/CGPnIpXjxLZfSFw8yPQJBRL69IvKDaMXOAI5Dc6H76bJ85UuYqUQnqToEjgu6pT2LC4hN4rRYLPiN6dfi8D/8wa0CBDwxl18FHEshuB9fAfrmyP+m/xzU04t1gVdN8i/l/bP/IuCeWZRs2jWBdIlGAnWEjbF/OmGh/92vCSBqBP3Nse6edZq1BwfVseNzkJ+7yOV4lZA2OE7pAsnj5AaNFRniFy4UNmdu6Gk2JHdO8ZuKkN/tpn9XGPyAXBTcINwHB4S8CJNX/i5uQhvIZ/2G6zZXud4QZ8SH3II/rnNnWobPA/PGDETvwVxfv+unot1wVDttj9iXeDJYjzcGHCts2F9a8rxcG/ifdBijGbPOX7J7FDadNz8/DiqE9UOu/ESHazdqB3DRcUO2qXq/MCEKm+tX3g26HRCqAAVEou8L/QemsAA4GlPES4VojZ/mBSbbMB804ihwXgRqfD+heC5IJ53bIwQ0lA60QWlNnevffDigpyaUWsDj4BO5Z505OL0EJ5L2gkjXVMXgBCLQJgOUZJ7zmyKkPDfZIGjISpCmydSBV7qMqQwvQ02dF2Crw+a2Y1T/lpMSOTqAuoocgae6KuW0KsEuSy8tRwYOnrkIUgZ0nhYCDGcR5gdmpoTLqcmjWJoHnMbNcKJRHoQRtWGNSanYGbUDDnSKT5bNIg8NcQZv5zqXyjg/P0UP6ZA+RQhmY9n53mVZjE1+TtCaKgNqaMjnKAQmtgLL08qXldTNvORHlpuKuMIPwMbRYquc7woFf4/ZoHSFXiOmT0xeWZdJTg1IP+a47pSGE9PzqhRLEnd1nG9CglPkuhbhhsbpSE7K4wcDwwiNG/sto4GbASizgtCHPOWJEAgT+xKSIyJi3I8lN6F53gIgRFeA7wSwmy0sIpA6k+DWPqJ9oVykB/v+6IZYOYbkRzSE1Hj5xrkjNo5KfwoJiYXfuxq9/QtKXTQOkp7I7AwULM1pG4LQ0jfOcIs3n+SWUuUJ2AcS2rYasv1RX+o4WvW5fhmJlJvdv2+/jreE9Uc1xbPZbNE5IPi6doREKIswJ8vDk4BtWtPT2UMeFR96FUcOwP/YmYPSj1Q54KSmxyUyYgZyHlq9Ar8icwxfMFe6h4GQjizKd9F5h7JycH713lHEq9b8b6WXoCL0URNhUdNKMg7kedaJW0RRAjsxr1jiysyfeCqF3rSFoxWO8ixc3gtmtengdcQltBm1JqGkJIIr2P09y7Z6IzlVmaHEGMJ/y2Vk1A/eQznk80Z5wcBFlGbkqGic4F3hkGbMsx4DPfgHwRf8F6p8bqYmJynFu2+SIzuophvIMf1KJyrmucLxRbDAFlgfAFn8cQrxFv0ybOAMeW39oLhaFF3w4kXQQ3OZw88B7+eFkdCYN5RHQPsf/f6tWZoLVrgXVbNn7wXPQ/5k//mmmXR9Vwpf7qxaxazr4no+9YCT5DejZHHBj+VGmDTn5WIjG+sEHo8KdWMcm7XVKdH3oyhutwTczcNiIRqGFrOpZiBnFE7XpSPoRgYRaRYDjwUHk0iT6QvFIEzY4pded9Br3inHB+jgcTyUMxPn9VnFRwKUzToFenKZ35/Cv5r94Sk7ypG02X+X1RwbMcgRPn2Aa+rAWHH5tiqNh7bt3+hGE4u/BiNiWcXTvjreFEV2wOvHI8Hr+0BA77eD6RG0bQEizZLYnqie3sOzjWzM1PLJ7xVogsI06K5bU0IPSNuwQuay+NtQgqAZgQRStXMSM6oEV5gh82E0S7Yyfk4E7F98OwRwVAWQd6i766aMAw76qi/nZiePjm2KaCnJYIZIDz+GrOD5L2UeyaDSJnREqCOZpMWhWAR1jH/S8xELvzIzofefzmjhnxd7AeMEbkZYM4RYiLybqVNd5GWI+RAjceuXCwDnjdexpKQZwU2SBi0qxQeDKUPbKSHlB7Ugt6rNAiODNp7ZNDmJ+ooEuXM/MIU+4NaKB4IVfDob1Z4CujowoP+kOR4GN4qpoWWVDQEZwNCHdwdzOymlT+S5gyMi3p3KuJmRttVM5+BEpXQ4e16GDRKDgiB56bYTw3XLRu7EvGUbwDFjEQdRdhV086GFi9tMPiNH9nDCGKfkG9DAfazPb8+bYsQHzCYdatwD3k5hnfhmBpvCsDvghoWr6bUExoCkn6fpE7Xerx4DNZPD3mzFl6XBpkuvc4gmqG+0OfR5eCcML6J8yFmJCokRSJNNX4X9DpjQKaPHxH7hN0/oer7mtlTzQ5NY0tgQCWeGoXpW4QwFfkUFmNUpAyUxbOdElTJeAj0GCTnQxf6KQ0aMBLq/mk8EgYNnmlmz6vwRel8jyBtaYPG5p3zWWLQHpd6XcqgLUDkqTkkY78yc3zElqO6NrEf6EaDIq20d+b7Uj3UCzYkIqGcAYN9HIKjTyIlErWg8JeHzx5kUvaSBfiPTApXjDkyfXJP1x/4ZVFY04N16bXlHmYHWX5JyBHvlNCrWIhSo8YPitKxCyl8xDFItLluKPgt5SeTN7O2SRBDIBz75JYXknu6YSoaH4I35UbIReiWDvh9Vagl4G3TtqtUBHTMO1JImuP9lZIPPOIJKX9GFGAJfPI45Q+lYVRKV/q2GBOVKTVqJJZpZJyjKdEVAhASUQLAHKk7F54SwmUUtC4dbhoDnTdQeHYVq1NwzHTttjZUOVhg8fLIkxHyz4066Qv3NyFLUhLUEnL+2VxggBGaMLV5SE9ShCOX63kwhLDxdpasaSR8ioilJNwIbMhQA4uFidSPDgP+uOjxyLrgJj3lhUjUh3ZFhCF5oFg7q+AjqFWi1RG5WryQUwTjk+u+cvmUf8oZNYwWiySSd7wyOnrcvuLJYGilt20jTEo7rDavyJsso1bk9+g7bHeIQYvaTk0FIVwKwlnL+kQY6JHLpAKxAkqNGgsSF3TOqLGjo35kyd2VWC94X/RfJIkeQe6CnS/XEsq9OcaG1ITQawR5MB8R4+DZ4oVhxJhThvBmCginMbSTXBWeGYKGqCMHtWSIXTA43OdnTHBgP5+89Dn5wiTeIdx416Autw2FHFdGafgRqPqPVG2aGSQi6GSBgSudekxfP8LfpwT9N0sUh3TDJ+8IbAr5+5QiD/JUFL3TBHrM5pNcHh01CBPW5I0pTzgXbCJQiuZEcDm+N+WAxYroY9SAwkc6eOegQBK1kBBdsJiw48+NNmqC0IBrb85xImPgOEvDbuQQ8ZiQjFPiMCUMr61ZE8h9jjEmRFrr+DkfeI2EQvkTLxIvEWXsmKJrSilukR5EqAg1olDt26QbUGUSspUoZIX0NWrABRbtsh+dwhtzj4AQp0Wf/oN/YnZ4/ikMWyz11OYG75GRRbWh7RZiIPqB9s25lcIsOAq8yQNi8NzoOc0hrD7/zkccsYni2onWrRLohoNBO7WQ+G4YYtSI9ZcUVb4q1Zioea3IQSgLEQKjTiJY2AhFLiXzLoXvU9o2bCw+AYHQf46Pp074U24K8NjIS5V64KfEq5OYpvZoJ1GZUqFIE6TK9JHjZspx89RNASO4dPGkWC+0HaLAFgl1FLK7dcoJIbVeM1N22GGziCIRb4TcGOcNKGDP1atxH05p0ID1hEnYW4Lho4STn7jA8FExgCGeGhCLRnZdkgw/O9V7jImHi+3DxAfUdSWFxIywYZFeE8j48TpR0f1IxQP7+/Se9I0kh0M7srboBzVlzO1q4y9SrdmUkK96rpldeMoPmYl/Sbk8zrdGa50YQ40akHglv1Yy1I8R8szRGqO4EtuHzRK9A+n2HsH0ZgqCl7qm8MbI1eAxka+hr2NtoQczw16ZBBN8Xs7TIsfTVSj83ol7TmLMEXhEMNSTUgbyb6VdOuaGzkmEjxGoSBNwggwJPzrcYBQqIkOOertRyEg9CBezQpGiC0QAGAiKjqOc1F1SV40lPDauYzp79BlqWQJ5Gxod4O0R8mI0TwmXDTpfTJnXplCZYy7BJ10jVuGYkcSvgV9I3VToqEIESpwwYzw1h0JTZMIlif4/SHk2amW8m4EQx7ABYkEvqR9CPEIT36h4eAx4SXTc4Ljo7EFOb0jLqByECPFi+o6nQXlI2DanOpxyQj0hOurtIh5sZg9tPImekPTBjCBX6EpDZPh4x0Pag1Fj+3fpw7hW2DgwL5KcJOUCU14/YkZqGDXw3VpplwEWIjw8uv9PuYsUpwuhSDpulIS3CUVS91ZLFUlIETEUUQUWX2aD5brp1GBofScTEX4ncwCcGxSJU0CPS7y0SwRv3tZGivOKkjD3WubtsZHgd2CdYEPBdUFNHN+JurtjyOFjsHh/NiN4vBwjMnz+TnSK98JA8udS4WsxEbWMGnChsRP7uh7HittPUW3f3anYB+Rt8dhKOsWzUUJFWQOuY0bEzAktosgR9gWBCmHLLqacoIGH+LXBATMsk5ZcbXxFyl91CVwAr6xts8K1gVGl0xGbEJ6D50U/TYwZRos/WVsUFdoRY3Jqx1AYSX4DBdSNCs/h3VJHAm4OBg1q1ySakLfFUFFGEoUikfvzvCFyf4Z5YlAI5RHeKjGitRk6PDQqAq7lvR6DZxwZNLoPdRk0IG1BmyoEMV0glOGzjps/c21MXaIgTpBo8nVfkBWTRC9pWuswSJKxJMS2GVPCY8o6H3FakAfBG2E+VwSCJDZV7N5zUCSMBJ2wORsxrj064CNOWcKgwS3Ttd+X6F6ZIrxPaC+SutNViGnYEdFkD7qA4JEJUURto+YQUmTiL1NwS2FRobCUB/JoYudTHZ84LahxJLxNuDriTmnaMuGnJn4tXTmFNOknSQ8/uuOUTujO8YBUt/nVZnZudJAdlKodm+Bd5pjCU8MbZtp9Fx9NRfIlPMXM7hM8kd9eiCKmNBokgX/YzH686EjOz73M7G9SjBxlEjtDsW+oG2LnXzJFmbyuh70wboQlCVUhFHhbJSn+m80OXe8ZkXPTNP8NqTriJ+/y0RfyR2zm+oC3mYM8U00eUtCdn+fQ7aSUSEZPXk7Ng0URNYUiObjIkfQOhUQ4CxMLFMW5KJnEPmEj9vrCMCGqO0pOSqdul/K6lOvrKs7Fk2FkzhDoGu+DOSMI1RPZ6ALP9u7Rm/SAHPzHgufTAYVwIamIUgihsiGI2qSVqqvFjpnLqAEJeHahxNBzoYsSCGuycyMsxfuyiy8t6kbuy8LI81WbcpqwuCIgwEOaA7w7JORED/hsjFkurEf/Q1p5DQEVJCUEJbmwFwbTsBm2GglJ+kD/w1yoEAk++cohakPCqHi5pC266FJCCvFJpgw/HsNCwG4MGS8hmzEQjmAcPbF7WgDRq40Fh9lOXWBQaetFOOYjySBGoRuxTljwEY9Q2zUFLM70bzwrPfCI2IyxWCNcifJUY1TFGI3SoaiXyXx5uvLXNGj05oxyX2w0hhg04FgjD7VZvC1EK2NuvqEQPqQNEjF3wpJXrDQa/lJJHkzDV2DhwxMjtIFXhsFrSpDpk0ePN3afLFjPHvqFxOwwnBKPm2unFvQl5D3x/pnMTS53KNFmEXUwXT66yBmrJsdimCa1y2OuHZwMNpjcS2Og2B4FaxdsZvFOaw46FRtjCaPmcHGSJ4MHmtmPVTi3GCou/FJoQHvf9GQ8PW4qsU7oLMGDekaERDWhByEqPDY/3nFiDDlPjnZYjwiMGl5RCbkQZWRY+0B0JZLnE54lEjIGfgOUjrnuLV8moyZy1Lzwh4AnxYOwAk2RqUlZqskpirXSHbKYD7yRp6V5YUy/rmHQEFBQrE1tGE2JKSHxnGxJLisi50HxOeSAc9CUgILjiLk2paiY21pSNSECMxY2A88I3gQRzlzfW5wga7o46CoCKBtZWCiOZXGgt90cqidqlWgoe9y5QMwPvz2jiuj1h9dSo46sCYv00NxPCYiXukCNyUaOyEROEfzwFBLPCaDmEjrhHeWgoXEfCX8O1oG3ZAQjhCdpLs35EeICzKl+HMrVUliwZMbWWPAW3biK+SBiQM6G/CfeMtOGpwSvY8q8DMISQutdKl/fpPGcXA4p2sxhSK7ecaIQT+U8xj4gjskNb42Osy+EO98UvIiNDikDIc7H0uHHEphxRN0L3dpZjBix8dqSF/bk5jJoi4HAgCGT/K5TGzRACDIlCJByxcLeTCBSJ0YtsBC2dFHLi6M8IWfQyBHWhg0Ho2JycH7VlEFcgFPw1NpAno9ggCawhCoJo9KNm/8m0YwSsg9IlZ/U5wViNIweoqSCPo19f69jGL1CBxtyMlwPP1BwdOTS3lDwvKHkCrB9tljUYf+vU/i9yyPhO1+l4wApW4laaEUQRqUTS9f8MsoG+A2naIbA9ZFTiAJNrinEF+KTrCmn1gfyIV01K3h1LCh4oUxR7grPOFOO5hDnQRgZCT4hMRbzWvPJnpqKlZu5J9ou5caxAOIQro+pcmvkA7sgn0ZDYOZ8/VLmXBBiY5PGUN2+1Li3MYq5gZwPmsigAUaNHHduOoNGVokLUOPCXxvsXnkAhda5JriMxqC0QEwDBgxjcx2zw9TzWqBadEFRm1oRY4EnRkizC/4daX3NNlJNoia81E2+LBm3nIEf6m3VSC2w+cjRpxVWX/AQUb3mjBqimxqqS7Ehalz4a4Z8XA5UWyxsoj4U2LMwERIca9DoHsPQTn4vRsPQucKnIXdBaJGC4BwoLKcAI45YJIeLOKK8Gm2nhjC2NIFoBy27ckTHPpZICMLmJddFSOyQrRs12u6cs9DCtjcojKbTB8aM/CTNhFGsUuA+FIzSG80OQzwflkJS0fytJki/c3BsuSGWQ6ElXLQgoyiEnNgDyL8NGXw6VigSGeXfSh15pgQvLKeCRHV5mykPQJweWzdq7CQZWpqD8A4LsugPCzIP8pjI08lvYczGFkjj2dEdhvfG66Fn6BDImxFizoGopKTQuQ+EvemO0QWep9dD4s3S2T5H1ygbN4xtjL23I0/vzNRSbEo4N1F7LoxapBIVO2Lshb8F6GTOzVOrpmcvUBTNwkw9FMWyDMccA3P3mINGVxkUdbV6F9LeKZrp9+QkXqlJrjnvRRsLMXkpcle5kS4Y+DZyyr/IA4yIQotT5tOOyZ0byg0IQ479vmIj7MWoRYsaYSjVvMSgRqOmjAdCjS+IX5Ll3WloJ54dSjp6b/K+0YLal5Lu7ighaxJ5D81hoIRUc94onl0buVDs2ILoKHw55/1CDjUHmyFFW8SBvRg1FsxvC37zKEy5V2iRdOWULyMsSE0fjzGtq96TPDu8PUKXuVBdDQilERrNwXcqbSTsUKbQJd3PtbeCY88il4PrarsVGc6hysm24zum9sYjByHGKDe+RSW3GMBejBowUiTHs8zsfgPO4ZZ5idmhYwRDMiOjEPHrSZ5NoTXGgIGQc0IYMpra/M4e42zwHt6cBCEU/Y+F/N/7O96ky+uKjNoYw5PzxCi6nnvtiIqso02E2AlzX5hLQkHuE4IDYM7VVDLvU4DcDsYGoQP5sm8eedC0vUIWfs+k4GNhIn85ZrEdCpsaGiV3GQ6HtlA58LDIl9FWDch3ca6OFYpRjvb43wm7ojg8ltGfmyYKtDHl/ZtrYowoaG4jkhPFwJzhULFiprwp1gY3IT3/EDbk2Fvd2mXTYso8LLpwUOz6JSPDi0BdGRMWvisV0S5hyI5h3le0aaGDf9dEdMJ5rzCzyx+9MTnZF5nZVzX+f5STavt3eh5yvlyxiUGjCwuf2UbUUSP6rl3g1VIP2AXdUOYmmp5B3jTXxUXshD0ZNSfK36CmolPBHsCgIdZ4VdB5pRS6dOC5XCLVla0RvNActIUiB9sGU9VRZ3bxuhRahdygUMgZeYwKNX7k+HIqULzPXEiVkDod7/uAJ/rozAvY+MwdOgaaROeaXRNViAaZih2wR6NGES+LTw7abFEftUV8cjB5EQzaGBjaSR/DB6TFni4eLMJRqGhJ3mVmNw0OgPKEtl1/1DYKPM8VhR8j8MIiw8j9G5U+9A3LReKSyGOakkjFupfNqMiwR8UQ3R5oEJurq6J2jecQPlvzAl0K8nFCatz09Dq8XOkLM5ydwpZRke4aIQxJp5IoxHYcvouMDDB1AKJ7q0ZdFV4necqckcaI9yH6PefOpTUhH5sjMvBiB+zRU4OSAZEs/C848WuAXTchRjpSELqh28cYg0ZzaMKLqPHwWqIFcM3QTDjHnVsk/iU5G/fmPhS8f5RzK4EyAEQbXeBJ9/2NojWhxLBPRfTZCG2a9X9ih0QX8FZhd1sy+uRrT/gE8B0/nEKMNxvxPZhpRb7iRsnL891wjUV5SR5udsg55egSjOTwAaSRRxP9eyk5T4yBun0bIkdGcMk1g2uOjVkX5HIR1Sx5jGJh9vzjM3ImlxB3uvrurQ0Wrwemicsk8hFtDOW9qT6NgnWUbng1lERsDYQfOSgBoabOKcmTXSh5sT7+qIsod1VKFObcWqcNNiO5JsdjrnuxAfZs1IAu7j8S/I53SeG7tUKejJAXO1TagTGeJTeDKgLPjGJipOSnHn6NoM1U9Ptj+Dz/FXkxDlMF8GhzI3c4vzWI7uHSYz4VOK/RpG0JRnZMdEPsAerSqKnKgWFb4zBRaqr+OtWXXWvgj4UK8r5mdv3k3S1Rg7Qkzwg+nBA043SgVDTkhiS3uaCmra8ysY0ojHnqYeIh3/kxlc6tOEFk1D4BMn86zee4fcEYmzmgK8az03TvnxzxgczDennqsoE38rtmB0n+3vhAQY0eBdEQGRCHOWCRqIR+mjVEDZHRqhXmXBPRhIDbHhXCix0RxeP3xB3M7B3BF35ukvnnxopMAbVP7OxRMj69wgcgHGFch/gElDlwfq/QcUIuksQHUa9F5xopD8mQU4q52yBEVsNTi44p6jpyipDfpe/m1TMH37c5tdgI8tTOg901N0oORq3QkeQywfNqQt0To17wrMYYNMa7MMeLFk8yaBckkvgT6qV9WAnkNb8mmMpMaUSN6yiSuW/xHmdT+f3BD1GjybQ4QbZ4wY+BHXvUbYTcU+1JyW3QPYFap380s+8Y+KXorM9kZ3I7GGMKz/sW4+4Fwq85clLyNsjr0NoJJWkXeN5j4TfNEU2OPlWiVl1c93vr4ypUz3EBKMqm2/r7gqsDxdw3TXAF0cIKg4lYA/EK/f+GwPEjbuG9WFyjsR3C7PfM7PkVT8RVUngxV4Tdty9jG1GjaMLqUX7vFMFDpatNjh86xS8mxiFP7YKQhGZwZcRLKxo2Qoyeh3mymX1v9OEdEPb6tCTHR0wiyqE5cFcj46GQz8oJOWrI+qPaOQqwm7V2W4HzSnF8ZNjEzpBRa4fdNcMxIzBsQ8d7OBSTEmKkpdGVog9s4cVmdrc02fuxqS1SNBBVtENoFnFHTXJ1Yt4ncgzkl9gI5diyaKK0zELsBBm1bqhfwthE0GqJXFwfbpjCgk8qKP7tginNFPfeIxWHb71Qei5qe2s5T620RCACEUuOrXUVaZIrxI6EX2KDyKh186jUWaOkFgxV4m0Krg9yG9dLdWaEClEkDoG+lQgAkKFvUbK9JPzueL+1mOMe4xrIeZjUxG0Vymwe2fLlaCoQFdaLDaI6tTwk4dm5Y4wiA+RhwK5ekcxn49+GhBjhHLNDkTRqN0QNYjrofl+LqDi6FggnumritmzUAE+Vkgw8UtY07lt+w7fXOrnidJBRiyEnQkcJlGq5+VvAaBb6BBJWdOgaQY9Jcm/UifWF+jQMGd3f6X4hpoeQ1v3SiJ2xzJXfJJTJHMA2auTu1o4UvuKAjFoZ7LYxTBiYiJ9PpRIksGlRhPSftj1DYKI0QhIxL9SXkSdlkzKWXHi4xqBQJydIEWI3yKiV89tpphhhwAhGlgzl3FQrx2I4dzsucR5RcW8JdLWgqLtrU1OzfizX43GOvJ4Qq0AXez/oOYdI4yP9XlYE9TZIsyn+prGwDNqyUK+I2GAM9GUklNn1PoQLfVL2WHLtsrR5FbtBRq0/jKBhbHxNnpMKSe+90075a4Rc2PeMPDDysIgVfjHzPnxGjfsw1/6sVumAEKunxs20Rwgp3bLCF2dW14XNDsZMrA/Uph8ccVj+u+b6SjIxocYImtxnfH5j0KkQm0ZGbTh/OvCl7091NXdO0nw8Aqb5inUSNQzOcaMkFopKBGrMPMtdj2ycHrjO0ytEXWTUhkF39aZsvw+o1HgtRaNi/fzRyEOkv2NUIB/NRCvhr8zsY5knoqTdcmcRIQ7IqPWDeh/mZJFXu3m/l36SS6QcCwIBuvKLdfMzZvaeEYeIIYlmntUQcpC7i4ryawwlFWLVyKiVQ1cGvKvXmtm1yl/WCvPNXm1mb02TtMV6wVNjfM9QSkKLNe5DvMFcH0SQURObp8bNtAdQqDEtuoY4pAljYnhfmhKL9cJU9KGQL41aZdUqnI4GwEaz1yAKhWrNEKtGF2gewoM/amY/bWaXKvwlGVlDn0i66JdwIbPDhGoMZ8kcNzE/UfgwB6+NwouR0Ssl+pwSahlYIRZBRq0buu5TbP0TPX6Zn031Zk8xsxun6dWlYDgJddGeKdoti3lBhPFvAz+SVlglHlINouumxOhFa0ItAyzEJEQX8F7BQ3uE2UHUUcIbzezBydty+TZ/Pix5bS8qeZPUZZ0xNoQka7ZQEuP42xFTsfkd55D0Q+Rlldzv0XNk1MSqiS7gPUIXCOYwXb7wy9PAGCXjQzuej9d2BzP7scL3g69LCssb9HiNmJahJRyfmeoQGejaBbL/GkSlAxxLBF5lrjRAa4ZYNbpAzw8DPFm8vrrwV6MPJGNpPlTw/If0FJpQuMtUAAwbHSHEsvAbf3jAIbghoSF2F7XartGvciy01MqVBtScLCBEdWTUzuNLzQ41SdHMNOdOyZvqwyvN7J59XpAMG6+7Ws/XiXVwmXQY/IZdsDkiQjAWxh3RsaaLUo8wN5uspERBiMWQUfsE105TqUsM2rvN7KygSW2Op5nZfZI6kjEzJVzXzF6hHpGLEwkx2nBDEo2yqTGdGm+S66QLBtWWDAxFGNPFFjw17vcamwixQmTUPhHaI+9VEnJ8pNkhRPnEkb8lIU4WO7qTvKXwvS5tdsjf3bHw+WIdUKZRcp/VKOcgdPj4zNemgfaZBaeFUGlXSUpknNfMdVJNKDlzJidQH4pxU3h/Q5TcbFuHnNg1C74k3hU1a2Ma3DZBRYYqjsnYzyr4fOd5Zocdt5ifSF3YxkXT5gVy89lqeUA5Lws8HJqDWX5twqfnm9kL5j/tVbirmf1hqgm9qpldIf39TQPSCGLFlNStbBkk9zR6zcFC9K0TXvh/mcKKdOtnJ0moMQIjyLiSMe2bxHwQWsyNhoESZWIJ0cSHi5e8SWoJR1utG6ZJA1yn9zM7ydls1H5SKtMFamO+a6QeFSfAno3aLQoMGvC8X534tyRsREcRbix2yPct+LxHm9lrzOzPCp4r6jDUm/LG1Xh6tEZrY66oSZ86M+bJ8WCdGOKlrgXy2BFsKmTUNsBcN9LauGTB6JiPJAn+1AatCTcVxu22hScMT3PoQiv608cgNPF6w1xnkaHv3ZchLb9O2aCxUTyj4CQNEQGJFbJXo0ZOKuoW8iCzrAx7Sl5S6K3RYJnwkJgHOosMYU0jhvZ2z7NRZLJGxBBjL1bI3i5wID8W9XN8cVJELglhn7sVHEBJ4l/UYei0c/d0CDN3MZensMd7/rHBz8+8vBqF62IF7PECL5Hj33/GJrQ5nlnQhSQSBoh6oAocghs1iqPnMGq55sunHEocystSb9Y26BJDyH+u8K+YmL0JRSg8/dzMOf1g8uQiWfScRN7B3n7DJRkqJLhIOmjys10DZms2sCZ8ffuOE1VSfL1F6BbE78f9giiEXDTF6tTd5TqoiBNjbwsiocccdGNg3Mxa+OLU6SSH2hbNx9jFL/d62rSx0OZClKX8ccaoUeSNYaOEZE9g0DBsYuPsKfxI78Qotr4meTxdDpAiU0OTo1YxuIih08bL46d1wvXVFRq8nFm1xsYYz65O+1cys1uN+A5CrJo9GbVrmNlnZX6Nx62oWwI76Rea2U2Cq+ecNHtNzAeDXIdA0TPqyd/IvLiWkhXjm2ugTHs2ITbJnoxa1LEBL+4DK/iV6RRCUXXkoQGF2vLU5mXoFGsmqUNObFIzlPyGzGmp+TlCrIo9GbWINZwLcmg0Wi1plcW07bE5HtGfodeJN6LOqVVrlmfkNnE5FaYQJ83QG/QUieqAlj4XhKcQqjAcNOJXUrd1FYzOz1AhB+NOIGdQrp/6LNYgN7g26kMpxMmy9EI+J1EdSmT0puTeqeHt1Qs+5O/NDh3Hh9ZMiXEMDT/S85GNS1TkW6vtGTlZioqPedvKFL5CVEVG7TyixWYKGHvzy2lOGuq3CGavfWOqrxHLMGbzQ750Lu8aj5Bm3LSIQnFJL9N/MLOHmKlgX2yXPdWpRd+VBYB81tRQZEui/g5mh077pTBH7bvVSXxxhoYfIboGa/N2s4NAxQ0xn88MPyE2y9w32ZJEO2SMBgsW3RimgkbKj0gjZi7U40PoRUmIcmjoS9RjTNiX62vuNlVSx4pdsSejRpeFCIzHE9KTkMuPlfgz1frrU6cIPLRbRwfQwktT6665F0PRDlL5J5vZvQacIH5D/Y5CTMiejBqL0VkNo9UFzwEKoB+fQjfIsPH0EJtwzggf0nbnXenvlzU75Ceb5xO1mxvIoaBypLWXFsJ18fCBRg2hCJ1ihBATccbFL3bFid56lXgT0z6hvyYfNbNPT/+DxPuvpUUKKXZN6Bz+qNT3cegMLzEtHx/w9ow8Qixyz8xrL6qCeiGGszejBmea2XOGn7JJeX+qVWNUxpwTt0U/KGxmU9OXd5sdwtC5SREyakKMYE/hR+e5KaT49BHnbQpeZWZ3r5DHE9NDOBqjlusl2kZJ2YYQYgR7qlNr8gyzQ8jwHSPOXQ3OTSNCrmlmt5NBOykec1JHK8RO2GP4sQmzpfCOvm/G35vO+m9NeRPaYq1p3I0oB8EHHfdLusD0gYGiuRZXQogMezdqzj2S0rFvOKkvtC26joQAm4GSDUouaiKjJsQIZNTO45Lpr0j3r2dmDzOzqw48tx9Mr2eKNsWvLveneFq78G3BZAVKPSi7IEdN946S4a5dyKgJMQIZtW4YA3LjVK+GoXNRTVQzhuGiJo4WRWKfMISTnotDkPpRiBHIqAkxDTQOfvCAt5ZRE2IEe1U/CjE1JW3Z2ogiAUKIDDJqQkzDPw14WzrJyKgJMQIZNSGm4fVm9vyeb31HTWIQYhwyakJMA2NmMFI0pS6B1m2vLHmiEKIbGTUhpoXp5u8s+AgN7xSiAjJqQkwLUxZuYGbPynzM2WaHnqRCiJFI0i/EfNAW7ZZHH4cXR7G/ivKFqMAeu/QLsRS3MjuMreFBkT7dR4aoJIUQHcioCTEvjK3hAYhJhBAVUU5NCCHEZpBRE0IIsRlk1IQQQmyGfwd/s8jaZBGvnAAAAABJRU5ErkJggg==" alt="التوقيع"></div>
+    <div><div class="role">مديرة المدرسة</div><div class="name">أ. سلطانة الدويش</div></div>
+  </div>
+  <div class="foot-note"><div style="font-family:Amiri,serif;font-size:1.6rem;color:var(--paper)">﴿بِلِسَانٍ عَرَبِيٍّ مُّبِينٍ﴾</div><div>سورة الشعراء، الآية ١٩٥</div></div>
+</footer>
+<button class="audio-btn" id="aud" aria-label="تشغيل الصوت">🔊</button>
+<audio id="player" preload="auto"></audio>
+
+<script>
+/* ===== البيانات ===== */
+const ABJAD=[
+["أ","أَلَق","اللمعانُ والبريق"],["ب","بَهاء","الحُسنُ والجمال"],["ت","تَوْق","شوقُ النفس ونزوعُها إلى الشيء"],
+["ث","ثَرى","الترابُ النديّ"],["ج","جَذَل","الفرح"],["ح","حَصافة","جودةُ الرأي وإحكامُ العقل"],
+["خ","خَمِيلة","الشجرُ الكثيف الملتفّ"],["د","دَيْجور","الظلامُ الشديد"],["ذ","ذُكاء","من أسماء الشمس"],
+["ر","رَوْنَق","الحُسنُ والصفاء"],["ز","زُلال","الماءُ العذب الصافي"],["س","سَجِيّة","الطبعُ والخُلُق"],
+["ش","شَغَف","شدّةُ الحبّ حتى يبلغ شَغافَ القلب"],["ص","صَفْو","الخالصُ من الكَدَر"],["ض","ضِياء","النورُ الساطع"],
+["ط","طَلّ","المطرُ الخفيف"],["ظ","ظَمَأ","العطش"],["ع","عَبَق","انتشارُ الرائحة الطيبة"],
+["غ","غَيْث","المطرُ الذي يُغيث الأرض"],["ف","فَيْء","الظلُّ بعد زوال الشمس"],["ق","قَبَس","شُعلةٌ من نار"],
+["ك","كَرى","النُّعاس والنوم"],["ل","لُجّة","معظمُ الماء وعُمقه"],["م","مُهْجة","الرُّوح"],
+["ن","نَمِير","الماءُ العذب الناجع في الرِّيّ"],["هـ","هَتّان","المطرُ المتتابع"],["و","وَجْد","شدّةُ الشوق"],
+["ي","يَراع","القلم"]
+];
+const QUIZ=[
+{tag:"إملاء",q:"اختاري الكتابة الصحيحة:",o:["سُئِلَ","سُؤِلَ","سُءِلَ"],a:0,w:"الهمزة مكسورة، والكسرة أقوى الحركات، فتُكتب على نبرة."},
+{tag:"إملاء",q:"اختاري الكتابة الصحيحة:",o:["مَلْجَئ","مَلْجَأ","مَلْجَؤ"],a:1,w:"الهمزة متطرفة وما قبلها مفتوح، فتُكتب على ألف."},
+{tag:"إملاء",q:"أيّ الكلمات كُتبت صحيحة؟",o:["دعى","دعا","دعئ"],a:1,w:"أصل الألف واو (يدعو)، فتُكتب ألفًا قائمة."},
+{tag:"إملاء",q:"اختاري الكتابة الصحيحة:",o:["إستخدام","استخدام","أستخدام"],a:1,w:"مصدر الفعل السداسي همزته همزة وصل، فلا تُكتب عليها همزة."},
+{tag:"إملاء",q:"جمع «قاضٍ» يُكتب:",o:["قضاه","قضات","قضاة"],a:2,w:"التاء هنا مربوطة؛ لأنها تُنطق هاءً عند الوقف."},
+{tag:"نحو",q:"إنّ ____ مجتهداتٌ.",o:["المعلماتُ","المعلماتَ","المعلماتِ"],a:2,w:"اسم «إنّ» منصوب، وجمع المؤنث السالم يُنصب بالكسرة."},
+{tag:"نحو",q:"لم ____ الطالبةُ واجبها.",o:["تنسَ","تنسى","تنسا"],a:0,w:"الفعل المعتل الآخر يُجزم بحذف حرف العلة."},
+{tag:"نحو",q:"حضرت ____ طالباتٍ.",o:["ثلاثةُ","ثلاثُ","ثلاثَ"],a:1,w:"الأعداد من ٣ إلى ١٠ تخالف المعدود في التذكير والتأنيث."},
+{tag:"بلاغة",q:"في قولنا «العلمُ نورٌ»:",o:["استعارة مكنية","تشبيه بليغ","كناية"],a:1,w:"ذُكر المشبّه والمشبّه به، وحُذفت الأداة ووجه الشبه."},
+{tag:"الضاد",q:"يحتفي العالم باللغة العربية في ١٨ ديسمبر لأنه يوم:",o:["اعتمادها لغةً رسمية في الأمم المتحدة","تأسيس أول مجمع لغوي","طباعة أول معجم عربي"],a:0,w:"في ١٨ ديسمبر ١٩٧٣م اعتمدت الجمعية العامة للأمم المتحدة العربية لغةً رسمية."}
+];
+const SAY=[
+["إنشاء الله","إن شاء الله","«إنْ» شرطية و«شاء» فعل، فتُكتبان منفصلتين؛ و«إنشاء» تعني الإيجاد."],
+["ثلاثة معلمات","ثلاث معلمات","العدد من ٣ إلى ١٠ يخالف معدوده في التذكير والتأنيث."],
+["سوف لن أتأخر","لن أتأخر","«سوف» للإثبات و«لن» للنفي، فلا تجتمعان."],
+["كلما اجتهدتِ كلما نجحتِ","كلما اجتهدتِ نجحتِ","«كلما» لا تتكرر في الجملة الواحدة."],
+["تجرُبة","تَجْرِبة","بكسر الراء، مصدر «جرّب»."],
+["عَشرون","عِشرون","بكسر العين."],
+["إحدى عشر طالبة","إحدى عشرةَ طالبة","جزءا العدد المركّب يوافقان المعدود المؤنث."],
+["سيما في الصباح","ولا سيّما في الصباح","التركيب الفصيح «ولا سيّما» بإثبات «لا» وتشديد الياء."],
+["أكّدتُ على الموعد","أكّدتُ الموعد","الفعل «أكّد» يتعدّى بنفسه."],
+["استبدلتُ القديمَ بالجديد (أخذتُ الجديد)","استبدلتُ الجديدَ بالقديم","الباء تدخل على المتروك، قال تعالى: ﴿أَتَسْتَبْدِلُونَ الَّذِي هُوَ أَدْنَىٰ بِالَّذِي هُوَ خَيْرٌ﴾ [البقرة: ٦١]."]
+];
+const CH={
+s:[["تحدّي الحصة","اسألي سؤالًا واحدًا في كل حصة بالفصحى."],["صيّادة الأخطاء","اكتشفي خطأً لغويًا في لوحة أو إعلان وصحّحيه."],["كنز الحرف","احفظي ثلاث كلمات من «أبجدية الجمال» واستخدميها في جملة."],["سفيرة الضاد","علّمي زميلتكِ قاعدة واحدة من «قل ولا تقل»."],["قلمي الجميل","اكتبي بيت شعرٍ تحبّينه بأجمل خطّ لديكِ."]],
+t:[["افتتاحية فصيحة","ابدئي حصتكِ بجملة ترحيب بالفصحى."],["كلمة اليوم","اكتبي كلمة فصيحة على السبورة واطلبي من الطالبات توظيفها."],["لغة المادة","وضّحي مصطلحًا من مادتكِ بأصله العربي."],["الثناء الفصيح","امدحي طالبةً متميزة بعبارة عربية بليغة."],["دقيقة الضاد","خصّصي دقيقة لتحدٍّ من «ميزان الضاد» مع الطالبات."]],
+a:[["رسالة بلا أخطاء","أرسلي تعميمًا أو إعلانًا خاليًا من الأخطاء الإملائية."],["التحية الفصيحة","استقبلي الطالبات صباحًا بتحية فصيحة."],["لوحة المدرسة","راجعي لوحةً أو إرشادًا في المدرسة وصحّحي لغته."],["عبارة الأسبوع","علّقي عبارةً عربيةً ملهمةً في مكتبكِ."],["ميزان الضاد","أجيبي عن أسئلة المسابقة وشاركي نتيجتك مع زميلاتك."]]
+};
+
+/* ===== حروف تتساقط ===== */
+(()=>{const c=document.getElementById('rain'),x=c.getContext('2d');const L="ابتثجحخدذرزسشصضطظعغفقكلمنهوي";let W,H,P=[];
+function rs(){W=c.width=c.offsetWidth*devicePixelRatio;H=c.height=c.offsetHeight*devicePixelRatio}rs();addEventListener('resize',rs);
+for(let i=0;i<46;i++)P.push({x:Math.random(),y:Math.random(),s:14+Math.random()*30,v:.0006+Math.random()*.0016,a:.08+Math.random()*.28,ch:L[i%L.length]});
+(function f(){x.clearRect(0,0,W,H);for(const p of P){p.y+=p.v;if(p.y>1.05){p.y=-.05;p.x=Math.random()}x.font=`${p.s*devicePixelRatio}px "Aref Ruqaa"`;x.fillStyle=`rgba(26,18,11,${p.a*.7})`;x.fillText(p.ch,p.x*W,p.y*H)}requestAnimationFrame(f)})();})();
+
+/* ===== حفظ محلي آمن ===== */
+const st={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const AR=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
+
+/* ===== الأبجدية ===== */
+const seen=new Set(st.get('dh_seen',[]));const lg=document.getElementById('letters');
+ABJAD.forEach((r,i)=>{const b=document.createElement('button');b.textContent=r[0];if(seen.has(i))b.classList.add('seen');
+b.onclick=()=>{lg.querySelectorAll('button').forEach(z=>z.classList.remove('on'));b.classList.add('on','seen');seen.add(i);st.set('dh_seen',[...seen]);
+document.getElementById('wordBox').innerHTML=`<div class="w">${r[1]}</div><div class="m">${r[2]}</div>`;upd()};lg.appendChild(b)});
+function upd(){document.getElementById('prog').textContent=seen.size===28?'أحسنتِ! جمعتِ كنوز الضاد كلها ✦':`اكتشفتِ ${AR(seen.size)} من ٢٨`}upd();
+
+/* ===== المسابقة ===== */
+let qi=0,score=0;const qb=document.getElementById('quizBox');
+function rq(){if(qi>=QUIZ.length){const msg=score>=9?'فصيحةٌ من الطراز الرفيع!':score>=6?'لسانٌ عربيٌّ مبين، واصلي!':'كل خطوة تقرّبكِ من لغتكِ، أعيدي المحاولة!';
+qb.innerHTML=`<div class="result"><div class="q-tag">النتيجة</div><div class="big">${AR(score)} / ١٠</div><p style="font-family:Amiri;font-size:1.4rem">${msg}</p><button class="next" style="display:block" onclick="qi=0;score=0;rq()">أعيدي التحدي</button></div>`;return}
+const Q=QUIZ[qi];qb.innerHTML=`<div class="bar"><i style="width:${qi*10}%"></i></div><span class="q-tag">${Q.tag} | السؤال ${AR(qi+1)} من ١٠</span><div class="q-text">${Q.q}</div><div class="opts">${Q.o.map((o,i)=>`<button data-i="${i}">${o}</button>`).join('')}</div><div class="why"></div><button class="next">التالي ←</button>`;
+qb.querySelectorAll('.opts button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;qb.querySelectorAll('.opts button').forEach(z=>{z.disabled=true;if(+z.dataset.i===Q.a)z.classList.add('ok')});
+if(i===Q.a)score++;else b.classList.add('no');const w=qb.querySelector('.why');w.innerHTML=(i===Q.a?'<b>أحسنتِ!</b> ':'<b>الصواب: '+Q.o[Q.a]+'</b>، ')+Q.w;w.style.display='block';qb.querySelector('.next').style.display='block'});
+qb.querySelector('.next').onclick=()=>{qi++;rq()}}rq();
+
+/* ===== قل ولا تقل ===== */
+document.getElementById('cards').innerHTML=SAY.map(s=>`<div class="flip"><div class="flip-in"><div class="face front"><div class="lbl">لا تقل</div><div class="t">${s[0]}</div><div class="hint">المسي للتصحيح</div></div><div class="face back"><div class="lbl">قل</div><div class="t">${s[1]}</div><div class="e">${s[2]}</div></div></div></div>`).join('');
+document.querySelectorAll('.flip').forEach(f=>f.onclick=()=>f.classList.toggle('on'));
+
+/* ===== التحديات ===== */
+const done=st.get('dh_done',{});let tab='s';
+function rc(){document.getElementById('chList').innerHTML=CH[tab].map((c,i)=>`<li data-i="${i}" class="${done[tab+i]?'done':''}"><span class="box"></span><div><strong>${c[0]}</strong>${c[1]}</div></li>`).join('');
+document.querySelectorAll('#chList li').forEach(li=>li.onclick=()=>{const k=tab+li.dataset.i;done[k]=!done[k];st.set('dh_done',done);rc()})}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#tabs button').forEach(z=>z.classList.remove('on'));b.classList.add('on');tab=b.dataset.k;rc()});rc();
+
+/* ===== البطاقة ===== */
+const fav=document.getElementById('fav');fav.innerHTML=ABJAD.map(r=>`<option>${r[1]}</option>`).join('');fav.value='ضِياء';
+const cv=document.getElementById('card'),cx=cv.getContext('2d');
+function star(x,y,r){cx.beginPath();for(let i=0;i<16;i++){const a=i*Math.PI/8,rr=i%2?r*.55:r;cx.lineTo(x+rr*Math.cos(a),y+rr*Math.sin(a))}cx.closePath()}
+function draw(){const W=1080,H=1350;const g=cx.createLinearGradient(0,0,W,H);g.addColorStop(0,'#B99573');g.addColorStop(1,'#A07D5C');cx.fillStyle=g;cx.fillRect(0,0,W,H);
+cx.strokeStyle='rgba(26,18,11,.13)';cx.lineWidth=2;for(let y=60;y<H;y+=150)for(let x=60;x<W;x+=150){star(x,y,40);cx.stroke()}
+cx.strokeStyle='#1A120B';cx.lineWidth=3;cx.strokeRect(50,50,W-100,H-100);cx.lineWidth=1;cx.strokeRect(66,66,W-132,H-132);
+cx.textAlign='center';cx.direction='rtl';
+cx.fillStyle='#4A3020';cx.font='600 34px "Readex Pro"';cx.fillText('اليوم العالمي للغة العربية',W/2,170);
+cx.fillStyle='#1A120B';cx.font='400 380px "Aref Ruqaa"';cx.fillText('ض',W/2,600);
+cx.fillStyle='#2A1C12';cx.font='700 46px "Readex Pro"';cx.fillText('أنا '+(document.getElementById('role').value)+' أعتزّ بلغتي',W/2,760);
+const n=document.getElementById('nm').value.trim()||'ابنة الضاد';cx.fillStyle='#1A120B';cx.font='700 96px "Aref Ruqaa"';cx.fillText(n,W/2,890);
+const r=ABJAD.find(z=>z[1]===fav.value);cx.fillStyle='rgba(239,227,206,.75)';cx.beginPath();cx.roundRect(190,950,700,190,30);cx.fill();
+cx.fillStyle='#5A3A22';cx.font='400 30px "Readex Pro"';cx.fillText('كلمتي المفضلة',W/2,1000);cx.fillStyle='#1A120B';cx.font='700 64px "Amiri"';cx.fillText(r[1],W/2,1075);cx.fillStyle='rgba(26,18,11,.75)';cx.font='400 30px "Readex Pro"';cx.fillText(r[2],W/2,1120);
+cx.fillStyle='rgba(26,18,11,.75)';cx.font='400 28px "Readex Pro"';cx.fillText('الثانوية الرابعة والثلاثون بعد المئة · إدارة تعليم الرياض',W/2,1240)}
+document.fonts.ready.then(()=>Promise.all(['400 380px "Aref Ruqaa"','700 64px "Amiri"','700 46px "Readex Pro"'].map(f=>document.fonts.load(f,'ضب')))).then(draw);
+['nm','role','fav'].forEach(id=>document.getElementById(id).addEventListener('input',draw));
+document.getElementById('save').onclick=()=>{draw();cv.toBlob(async b=>{const f=new File([b],'بطاقتي-يوم-الضاد.png',{type:'image/png'});
+try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:'بطاقتي في يوم الضاد'});return}}catch(e){}
+const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=f.name;a.click()})};
+
+/* ===== ظهور تدريجي ===== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* ===== الصوت ===== */
+(()=>{const T=['audio/dhad1.mp3','audio/dhad2.mp3','audio/dhad3.mp3'];let k=0,muted=false,started=false;const p=document.getElementById('player'),b=document.getElementById('aud');
+p.src=T[0];p.onended=()=>{k=(k+1)%T.length;p.src=T[k];p.play().catch(()=>{})};
+const ui=()=>{b.textContent=muted?'🔇':'🔊';b.classList.toggle('playing',!p.paused&&!muted)};p.onplay=ui;p.onpause=ui;
+function go(){if(started||muted)return;p.play().then(()=>{started=true;ui()}).catch(()=>{})}
+go();['pointerdown','touchend','keydown','click'].forEach(e=>addEventListener(e,ev=>{if(ev.target&&ev.target.closest&&ev.target.closest('#aud'))return;go()},{passive:true}));
+b.onclick=e=>{e.stopPropagation();if(!started){muted=false;go();return}muted=!muted;muted?p.pause():p.play();ui()};})();
+</script>
+</body>
+</html>
