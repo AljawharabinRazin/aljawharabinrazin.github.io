@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>مَرجِع · مذاكرة الاختبارات</title>
+<meta name="description" content="مرجع مشترك لأمهات الفصل: مواعيد الاختبارات وما يُذاكر لكل مادة">
+<meta name="theme-color" content="#1d3b34">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f3f1e8; --ink:#1d3b34; --ink2:#4f6a62; --line:#dcd8c6; --card:#fffdf7;
+  --pop:#e2573b; --ok:#2f8f5b;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{background:var(--paper);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;font-size:16px;line-height:1.6}
+body{
+  background-image:linear-gradient(var(--line) 1px,transparent 1px);
+  background-size:100% 34px;background-attachment:fixed;
+  min-height:100vh;padding-bottom:90px}
+body::before{content:"";position:fixed;inset:0 auto 0 22px;width:2px;background:#e9a99a;opacity:.55;pointer-events:none}
+.wrap{max-width:640px;margin:0 auto;padding:0 18px 0 30px}
+.disp{font-family:"Lalezar",serif;font-weight:400;letter-spacing:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none}
+
+/* header */
+header{padding:26px 0 10px}
+.brand{display:inline-flex;align-items:center;gap:8px;font-size:15px;color:var(--ink2)}
+.brand b{font-family:"Lalezar";font-weight:400;font-size:22px;color:var(--ink)}
+.brand i{width:10px;height:22px;background:var(--pop);border-radius:2px;display:inline-block;transform:skewX(-12deg)}
+h1{font-family:"Lalezar";font-weight:400;font-size:44px;line-height:1.15;margin-top:14px}
+.sub{color:var(--ink2);font-size:15px}
+.share{margin-top:14px;display:flex;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);font-weight:500;font-size:14px;background:var(--card)}
+.chip.dark{background:var(--ink);color:#fff}
+
+/* next exam strip */
+.next{margin:20px 0 8px;background:var(--ink);color:#f3f1e8;border-radius:18px;padding:18px 20px;display:flex;align-items:center;gap:16px;position:relative;overflow:hidden}
+.next::after{content:"";position:absolute;inset:auto -30px -40px auto;width:140px;height:140px;border-radius:50%;border:22px solid rgba(255,255,255,.06)}
+.next .n{font-family:"Lalezar";font-size:64px;line-height:.9;min-width:64px;text-align:center;color:#ffd166}
+.next .t small{display:block;opacity:.75;font-size:13px}
+.next .t strong{font-family:"Lalezar";font-weight:400;font-size:26px;line-height:1.2}
+
+/* exam cards (binder dividers) */
+.list{margin-top:18px;display:flex;flex-direction:column;gap:14px}
+.ex{position:relative;background:var(--card);border-radius:14px;box-shadow:0 1px 0 rgba(0,0,0,.05),0 6px 18px -10px rgba(29,59,52,.35);margin-right:46px}
+.tab{position:absolute;top:0;right:-46px;width:46px;bottom:0;border-radius:0 14px 14px 0;background:var(--c);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 0}
+.tab .d{font-family:"Lalezar";font-size:26px;line-height:1}
+.tab .m{font-size:11px;opacity:.9}
+.ex.past{opacity:.55}
+.ex.past .tab{background:#9aa59f}
+.head{display:flex;align-items:center;gap:10px;padding:14px 16px;width:100%;text-align:right}
+.head .nm{flex:1}
+.head .nm strong{font-family:"Lalezar";font-weight:400;font-size:24px;line-height:1.2;display:block}
+.head .nm span{font-size:13px;color:var(--ink2)}
+.badge{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 14%,#fff);color:var(--c);white-space:nowrap}
+.badge.today{background:var(--pop);color:#fff}
+.cnt{font-size:12px;color:var(--ink2);display:flex;gap:4px;align-items:center}
+.body{display:none;padding:0 16px 16px;border-top:1.5px dashed var(--line)}
+.ex.open .body{display:block}
+.lbl{font-size:13px;font-weight:700;color:var(--c);margin:14px 0 6px;display:flex;align-items:center;justify-content:space-between}
+.focus{white-space:pre-wrap;background:color-mix(in srgb,var(--c) 7%,#fff);border-radius:10px;padding:12px 14px;font-size:15px;min-height:46px}
+.focus.empty{color:#97a39d;font-size:14px}
+.meta{font-size:11px;color:#97a39d;margin-top:4px}
+.edit{font-size:13px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.items{display:grid;grid-template-columns:1fr;gap:8px}
+.it{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:inherit}
+.it .ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);overflow:hidden}
+.it .ic img{width:100%;height:100%;object-fit:cover}
+.it .tx{flex:1;min-width:0}
+.it .tx b{display:block;font-weight:500;font-size:15px;line-height:1.35}
+.it .tx small{font-size:12px;color:#8a9690}
+.it .tx p{font-size:14px;color:var(--ink2);white-space:pre-wrap;margin-top:2px}
+.done{width:30px;height:30px;flex:none;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;color:transparent}
+.done.on{background:var(--ok);border-color:var(--ok);color:#fff}
+.del{font-size:12px;color:#b5534a;padding:4px}
+.add{margin-top:10px;width:100%;padding:12px;border-radius:12px;border:2px dashed var(--c);color:var(--c);font-weight:700;background:transparent}
+.emptyitems{font-size:14px;color:#97a39d;padding:4px 2px}
+
+/* sheet */
+.veil{position:fixed;inset:0;background:rgba(20,35,30,.45);display:none;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-radius:22px 22px 0 0;padding:18px 20px calc(20px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;transform:translateY(105%);transition:transform .25s ease;z-index:21;max-width:640px;margin:0 auto}
+.sheet.on{transform:none}
+.veil.on{display:block}
+.grab{width:44px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 12px}
+.sheet h3{font-family:"Lalezar";font-weight:400;font-size:26px;margin-bottom:10px}
+.kinds{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.kinds button{border:1.5px solid var(--line);border-radius:12px;padding:10px 4px;font-size:13px;font-weight:500;display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff}
+.kinds button.on{border-color:var(--ink);background:var(--ink);color:#fff}
+.f{display:block;margin-bottom:10px}
+.f span{display:block;font-size:13px;font-weight:700;margin-bottom:4px}
+.f input,.f textarea{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;background:#fff;font-size:16px}
+.f textarea{min-height:110px;resize:vertical}
+.file{border:2px dashed var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--ink2);font-size:14px;display:block}
+.file input{display:none}
+.go{width:100%;padding:14px;border-radius:14px;background:var(--ink);color:#fff;font-weight:700;font-size:17px;margin-top:4px}
+.go:disabled{opacity:.5}
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-size:14px;z-index:40;display:none}
+
+/* create page */
+.rows .r{display:grid;grid-template-columns:1fr 132px 34px;gap:6px;margin-bottom:6px}
+.rows input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:9px;background:#fff;font-size:15px}
+.rows .x{color:#b5534a;font-size:20px}
+.ghost{padding:10px;border:2px dashed var(--ink2);border-radius:12px;width:100%;color:var(--ink2);font-weight:700;margin:4px 0 14px}
+.panel{background:var(--card);border-radius:16px;padding:18px;margin-top:18px;box-shadow:0 6px 18px -12px rgba(29,59,52,.35)}
+.how{display:grid;gap:10px;margin-top:18px}
+.how div{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:12px 14px}
+.how b{font-family:"Lalezar";font-weight:400;font-size:28px;color:var(--pop);min-width:24px;text-align:center}
+.foot{text-align:center;font-size:12px;color:#97a39d;margin-top:30px}
+.loading{padding:60px 0;text-align:center;color:var(--ink2)}
+svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"><div class="loading">جارٍ التحميل…</div></div>
+
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB="https://gtgnekbrkczlszrwwuaz.supabase.co";
+const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0Z25la2Jya2N6bHN6cnd3dWF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1NTg2OTksImV4cCI6MjEwNzEzNDY5OX0.LbGGuYS6sOUZSkjTLaMnH6PMIi0yDzfSVT_fx3iR1ng";
+const H={apikey:KEY,Authorization:"Bearer "+KEY};
+const COLORS=["#2b6f9e","#c2562f","#7a4fa3","#2f8f5b","#b8862b","#c23d6a","#3a7d7a","#5a6b2b","#8b4d3a","#41589c"];
+const KINDS={
+  scope:{t:"تحديد",i:'<svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>'},
+  worksheet:{t:"ورقة عمل",i:'<svg viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M8 13h8M8 17h5"/></svg>'},
+  image:{t:"صورة",i:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 17l-5-5-9 8"/></svg>'},
+  slides:{t:"عرض",i:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M12 16v4M8 20h8M10 8l4 2-4 2z"/></svg>'},
+  link:{t:"صفحة ويب",i:'<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>'},
+  note:{t:"ملاحظة",i:'<svg viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>'}
+};
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const ls={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function toast(t){const e=$("#toast");e.textContent=t;e.style.display="block";clearTimeout(e._t);e._t=setTimeout(()=>e.style.display="none",2400)}
+async function rpc(fn,args){
+  const r=await fetch(`${SB}/rest/v1/rpc/${fn}`,{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify(args)});
+  if(!r.ok)throw new Error(await r.text());return r.json();
+}
+const slug=new URLSearchParams(location.search).get("b");
+let DATA=null, OPEN=ls.get("marja_open_"+slug,null);
+
+const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const dayName=d=>d.toLocaleDateString("ar-SA-u-nu-latn",{weekday:"long"});
+const greg=d=>d.toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"long"});
+const hijri=d=>{try{return d.toLocaleDateString("ar-SA-u-ca-islamic-umalqura-nu-latn",{day:"numeric",month:"long"})}catch(e){return""}};
+function left(d){const n=Math.round((d-today())/864e5);return n}
+function leftTxt(n){if(n<0)return "انتهى";if(n===0)return "اليوم";if(n===1)return "بكرة";if(n===2)return "بعد يومين";if(n<=10)return `باقي ${n} أيام`;return `باقي ${n} يوم`}
+
+/* ---------- board ---------- */
+async function load(){
+  try{DATA=await rpc("marja_get",{p_slug:slug})}catch(e){$("#app").innerHTML='<div class="loading">تعذّر التحميل، حدّثي الصفحة</div>';return}
+  if(!DATA.board){$("#app").innerHTML='<div class="loading">الرابط غير صحيح</div>';return}
+  render();
+}
+function render(){
+  const b=DATA.board, ex=DATA.exams;
+  document.title=b.title+" · مَرجِع";
+  const up=ex.filter(e=>e.exam_date&&left(parse(e.exam_date))>=0);
+  const nx=up[0];
+  const done=ls.get("marja_done",{});
+  let h=`<header>
+    <div class="brand"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</div>
+    <h1>${esc(b.title)}</h1>${b.subtitle?`<div class="sub">${esc(b.subtitle)}</div>`:""}
+    <div class="share"><button class="chip dark" onclick="share()"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شاركي الرابط</button>
+    <button class="chip" onclick="addExamSheet()">+ مادة</button></div>
+  </header>`;
+  if(nx){const n=left(parse(nx.exam_date));
+    h+=`<div class="next"><div class="n">${n===0?"!":n}</div><div class="t"><small>${n===0?"اختبار اليوم":"أقرب اختبار · "+(n===1?"بكرة":"باقي "+n+(n<=10?" أيام":" يوم"))}</small><strong>${esc(nx.subject_ar)}</strong><small>${dayName(parse(nx.exam_date))} ${greg(parse(nx.exam_date))}</small></div></div>`}
+  h+=`<div class="list">`;
+  ex.forEach((e,i)=>{
+    const c=COLORS[i%COLORS.length];
+    const d=e.exam_date?parse(e.exam_date):null, n=d?left(d):null;
+    const past=n!==null&&n<0, open=OPEN===e.id;
+    const cntDone=e.items.filter(it=>done[it.id]).length;
+    h+=`<section class="ex ${past?"past":""} ${open?"open":""}" id="e_${e.id}" style="--c:${c}">
+      <div class="tab">${d?`<span class="d">${d.getDate()}</span><span class="m">${d.toLocaleDateString("ar-u-nu-latn",{month:"short"})}</span>`:"—"}</div>
+      <button class="head" onclick="toggle('${e.id}')">
+        <div class="nm"><strong>${esc(e.subject_ar)}</strong><span>${d?dayName(d)+" · "+hijri(d):""}</span>${e.exam_time?`<span style="display:block">${esc(e.exam_time)}</span>`:""}</div>
+        <div style="text-align:left"><div class="badge ${n===0?"today":""}">${n===null?"":leftTxt(n)}</div>
+        <div class="cnt" style="justify-content:flex-end;margin-top:4px">${e.items.length?`${cntDone}/${e.items.length} ✓`:""}</div></div>
+      </button>
+      <div class="body">
+        <div class="lbl">ايش نذاكر؟ <button class="edit" onclick="focusSheet('${e.id}')">${e.focus?"تعديل":"اكتبي"}</button></div>
+        <div class="focus ${e.focus?"":"empty"}">${e.focus?esc(e.focus):"ما أحد كتب للحين… اكتبي الدروس المطلوبة ونقاط التركيز"}</div>
+        ${e.focus_at?`<div class="meta">آخر تحديث${e.focus_by?" من "+esc(e.focus_by):""} · ${new Date(e.focus_at).toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"short"})}</div>`:""}
+        <div class="lbl">المرفقات</div>
+        <div class="items">${e.items.length?e.items.map(it=>item(it,done)).join(""):'<div class="emptyitems">لا يوجد مرفقات بعد</div>'}</div>
+        <button class="add" onclick="addSheet('${e.id}')">+ أضيفي ورقة عمل، تحديد، صورة، عرض أو رابط</button>
+      </div></section>`;
+  });
+  h+=`</div><div class="foot">أي أم معها الرابط تقدر تضيف وتعدّل · ✓ علامة المذاكرة تظهر لك أنتِ فقط</div>`;
+  $("#app").innerHTML=h;
+}
+function item(it,done){
+  const mine=ls.get("marja_tok",{})[it.id];
+  const k=KINDS[it.kind]||KINDS.note;
+  const isImg=it.url&&/\.(jpe?g|png|webp)(\?|$)/i.test(it.url);
+  const inner=`<span class="ic">${isImg?`<img src="${esc(it.url)}" alt="" loading="lazy">`:k.i}</span>
+    <span class="tx"><b>${esc(it.title)}</b>${it.note?`<p>${esc(it.note)}</p>`:""}<small>${k.t}${it.author?" · "+esc(it.author):""}</small></span>`;
+  return `<div class="it">${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener" style="display:contents">${inner}</a>`:inner}
+    ${mine?`<button class="del" onclick="delItem('${it.id}')">حذف</button>`:""}
+    <button class="done ${done[it.id]?"on":""}" onclick="tick('${it.id}')" aria-label="ذاكرناه">✓</button></div>`;
+}
+function toggle(id){OPEN=OPEN===id?null:id;ls.set("marja_open_"+slug,OPEN);render();if(OPEN)document.getElementById("e_"+id).scrollIntoView({behavior:"smooth",block:"start"})}
+function tick(id){const d=ls.get("marja_done",{});d[id]=!d[id];ls.set("marja_done",d);render()}
+async function share(){
+  const url=location.origin+location.pathname+"?b="+slug;
+  const text=`مرجع مذاكرة اختبارات ${DATA.board.title}\nكل مادة وايش نذاكر لها، وتقدرين تضيفين أوراق العمل والتحديد 👇\n`+url;
+  if(navigator.share){try{await navigator.share({title:DATA.board.title,text});return}catch(e){return}}
+  try{await navigator.clipboard.writeText(text);toast("انسخ الرابط")}catch(e){prompt("انسخي الرابط",url)}
+}
+
+/* ---------- sheets ---------- */
+function openSheet(html){$("#sheet").innerHTML='<div class="grab"></div>'+html;$("#sheet").classList.add("on");$("#veil").classList.add("on")}
+function closeSheet(){$("#sheet").classList.remove("on");$("#veil").classList.remove("on")}
+$("#veil").onclick=closeSheet;
+const nameField=()=>`<label class="f"><span>اسمك (اختياري)</span><input id="au" placeholder="مثال: أم ريان" value="${esc(ls.get("marja_name",""))}" maxlength="60"></label>`;
+
+let KIND="scope", FILE=null;
+function addSheet(eid){
+  const e=DATA.exams.find(x=>x.id===eid);KIND="scope";FILE=null;
+  openSheet(`<h3>إضافة لـ ${esc(e.subject_ar)}</h3>
+   <div class="kinds">${Object.entries(KINDS).map(([k,v])=>`<button data-k="${k}" class="${k===KIND?"on":""}" onclick="pickKind('${k}')">${v.i}${v.t}</button>`).join("")}</div>
+   <label class="f"><span>العنوان</span><input id="ti" maxlength="200" placeholder="مثال: تحديد الوحدة الثانية"></label>
+   <div id="src"></div>${nameField()}
+   <button class="go" id="go" onclick="saveItem('${eid}')">إضافة</button>`);
+  pickKind(KIND);
+}
+function pickKind(k){
+  KIND=k;FILE=null;
+  document.querySelectorAll(".kinds button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+  let s="";
+  if(k==="link") s=`<label class="f"><span>الرابط</span><input id="ur" type="url" inputmode="url" dir="ltr" style="text-align:left" placeholder="https://"></label>`;
+  else if(k==="note") s=`<label class="f"><span>الملاحظة</span><textarea id="nt" maxlength="3000"></textarea></label>`;
+  else { const acc=k==="image"?"image/*":k==="slides"?".pdf,.ppt,.pptx,image/*":".pdf,.doc,.docx,image/*";
+    s=`<label class="file" id="fl"><input type="file" accept="${acc}" onchange="pickFile(this)"><span id="fn">📎 اختاري ملف أو صورة (حتى 25MB)</span></label>
+       <label class="f" style="margin-top:10px"><span>أو ألصقي رابط</span><input id="ur" type="url" inputmode="url" dir="ltr" style="text-align:left" placeholder="https://"></label>
+       <label class="f"><span>ملاحظة (اختياري)</span><input id="nt" maxlength="3000" placeholder="مثال: من صفحة 20 إلى 35"></label>`}
+  $("#src").innerHTML=s;
+}
+function pickFile(inp){FILE=inp.files[0]||null;$("#fn").textContent=FILE?"✓ "+FILE.name:"📎 اختاري ملف"}
+async function upload(f){
+  if(f.size>25*1024*1024)throw new Error("الملف أكبر من 25MB");
+  const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const path=`b/${slug}/${crypto.randomUUID()}.${ext}`;
+  const r=await fetch(`${SB}/storage/v1/object/marja/${path}`,{method:"POST",headers:{...H,"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f});
+  if(!r.ok)throw new Error("تعذّر رفع الملف");
+  return `${SB}/storage/v1/object/public/marja/${path}`;
+}
+async function saveItem(eid){
+  const ti=$("#ti").value.trim(); if(!ti){toast("اكتبي العنوان");return}
+  let url=($("#ur")?.value||"").trim(), note=($("#nt")?.value||"").trim();
+  if(KIND==="note"&&!note){toast("اكتبي الملاحظة");return}
+  if(KIND!=="note"&&!FILE&&!url){toast("اختاري ملف أو ألصقي رابط");return}
+  if(url&&!/^https:\/\//i.test(url)){ if(/^http:\/\//i.test(url))url=url.replace(/^http:/i,"https:"); else url="https://"+url }
+  const au=$("#au").value.trim(); ls.set("marja_name",au);
+  const g=$("#go"); g.disabled=true; g.textContent="جارٍ الإضافة…";
+  try{
+    if(FILE) url=await upload(FILE);
+    const r=await rpc("marja_add_item",{p_slug:slug,p_exam:eid,p_kind:KIND,p_title:ti,p_url:url||null,p_note:note||null,p_author:au||null});
+    const t=ls.get("marja_tok",{}); t[r.id]=r.del_token; ls.set("marja_tok",t);
+    closeSheet(); toast("تمت الإضافة ✓"); OPEN=eid; await load();
+  }catch(e){g.disabled=false;g.textContent="إضافة";toast(e.message&&e.message.length<40?e.message:"تعذّرت الإضافة")}
+}
+async function delItem(id){
+  if(!confirm("حذف هذا المرفق؟"))return;
+  const t=ls.get("marja_tok",{});
+  try{await rpc("marja_delete_item",{p_slug:slug,p_id:id,p_token:t[id]});delete t[id];ls.set("marja_tok",t);toast("انحذف");load()}catch(e){toast("تعذّر الحذف")}
+}
+function focusSheet(eid){
+  const e=DATA.exams.find(x=>x.id===eid);
+  openSheet(`<h3>ايش نذاكر لـ ${esc(e.subject_ar)}؟</h3>
+   <label class="f"><span>الدروس والصفحات ونقاط التركيز</span><textarea id="fc" maxlength="4000" style="min-height:180px" placeholder="مثال:\n• الوحدة 2 كاملة\n• التركيز على الجمع مع إعادة التجميع\n• حل صفحات 40–52">${esc(e.focus||"")}</textarea></label>
+   ${nameField()}<button class="go" id="go" onclick="saveFocus('${eid}')">حفظ</button>`);
+}
+async function saveFocus(eid){
+  const au=$("#au").value.trim(); ls.set("marja_name",au);
+  const g=$("#go");g.disabled=true;
+  try{await rpc("marja_set_focus",{p_slug:slug,p_exam:eid,p_focus:$("#fc").value.trim(),p_by:au||null});closeSheet();toast("انحفظ ✓");load()}catch(e){g.disabled=false;toast("تعذّر الحفظ")}
+}
+function addExamSheet(){
+  openSheet(`<h3>إضافة مادة</h3>
+   <label class="f"><span>اسم المادة</span><input id="ar" maxlength="80"></label>
+   <label class="f"><span>تاريخ الاختبار</span><input id="dt" type="date"></label>
+   <label class="f"><span>الوقت (اختياري)</span><input id="tm" maxlength="60" placeholder="من 7:30 إلى 9:30"></label>
+   <button class="go" id="go" onclick="saveExam()">إضافة</button>`);
+}
+async function saveExam(){
+  const ar=$("#ar").value.trim(); if(!ar){toast("اكتبي اسم المادة");return}
+  try{await rpc("marja_add_exam",{p_slug:slug,p_ar:ar,p_en:null,p_date:$("#dt").value||null,p_time:$("#tm").value.trim()||null});closeSheet();toast("انضافت ✓");load()}catch(e){toast("تعذّرت الإضافة")}
+}
+
+/* ---------- create a board (home) ---------- */
+function home(){
+  document.title="مَرجِع · مذاكرة الاختبارات";
+  const mine=ls.get("marja_boards",[]);
+  $("#app").innerHTML=`<header><div class="brand"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</div>
+    <h1>مرجع واحد لكل أمهات الفصل</h1><div class="sub">كل مادة، موعد اختبارها، وايش يذاكرون بالضبط… وكل أم تضيف اللي عندها.</div></header>
+    <div class="how"><div><b>1</b>أنشئي صفحة فصلك واكتبي المواد والمواعيد</div><div><b>2</b>شاركي الرابط في قروب الأمهات</div><div><b>3</b>كل أم تضيف ورقة عمل، تحديد، صورة، عرض أو رابط</div></div>
+    ${mine.length?`<div class="panel"><div class="lbl" style="--c:var(--ink)">صفحاتي</div>${mine.map(m=>`<a class="it" style="margin-bottom:6px;--c:var(--ink)" href="?b=${esc(m.s)}"><span class="tx"><b>${esc(m.t)}</b></span>←</a>`).join("")}</div>`:""}
+    <div class="panel">
+      <label class="f"><span>اسم الفصل</span><input id="bt" maxlength="100" placeholder="مثال: الصف الثالث ب"></label>
+      <label class="f"><span>وصف (اختياري)</span><input id="bs" maxlength="120" placeholder="مثال: اختبارات الفصل الأول"></label>
+      <div class="lbl" style="--c:var(--ink)">المواد ومواعيدها</div>
+      <div class="rows" id="rows"></div>
+      <button class="ghost" onclick="row()">+ مادة</button>
+      <button class="go" id="go" onclick="createBoard()">إنشاء الصفحة</button>
+    </div><div class="foot">مَرجِع</div>`;
+  row();row();row();
+}
+function row(){const d=document.createElement("div");d.className="r";d.innerHTML=`<input placeholder="المادة" maxlength="80"><input type="date"><button class="x" onclick="this.parentNode.remove()">×</button>`;$("#rows").appendChild(d)}
+async function createBoard(){
+  const t=$("#bt").value.trim(); if(!t){toast("اكتبي اسم الفصل");return}
+  const rows=[...document.querySelectorAll("#rows .r")].map(r=>[r.children[0].value.trim(),r.children[1].value]).filter(r=>r[0]);
+  if(!rows.length){toast("أضيفي مادة وحدة على الأقل");return}
+  const g=$("#go");g.disabled=true;g.textContent="جارٍ الإنشاء…";
+  try{
+    const s=await rpc("marja_create_board",{p_title:t,p_subtitle:$("#bs").value.trim()||null});
+    for(const [ar,dt] of rows) await rpc("marja_add_exam",{p_slug:s,p_ar:ar,p_en:null,p_date:dt||null,p_time:null});
+    const m=ls.get("marja_boards",[]);m.unshift({s,t});ls.set("marja_boards",m);
+    location.href="?b="+s;
+  }catch(e){g.disabled=false;g.textContent="إنشاء الصفحة";toast("تعذّر الإنشاء")}
+}
+
+if(slug){ const m=ls.get("marja_boards",[]); load().then(()=>{ if(DATA&&DATA.board&&!m.find(x=>x.s===slug)){m.push({s:slug,t:DATA.board.title});ls.set("marja_boards",m)} }); }
+else home();
+</script>
+</body>
+</html>
