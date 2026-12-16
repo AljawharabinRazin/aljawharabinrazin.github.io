@@ -236,29 +236,32 @@ function closeSheet(){$("#sheet").classList.remove("on");$("#veil").classList.re
 $("#veil").onclick=closeSheet;
 const nameField=()=>`<label class="f"><span>اسمك (اختياري)</span><input id="au" placeholder="مثال: أم ريان" value="${esc(ls.get("marja_name",""))}" maxlength="60"></label>`;
 
-let KIND="scope", FILE=null;
+let MODE="file", FILES=[];
 function addSheet(eid){
-  const e=DATA.exams.find(x=>x.id===eid);KIND="scope";FILE=null;
+  const e=DATA.exams.find(x=>x.id===eid);MODE="file";FILES=[];
   openSheet(`<h3>إضافة لـ ${esc(e.subject_ar)}</h3>
-   <div class="kinds">${Object.entries(KINDS).map(([k,v])=>`<button data-k="${k}" class="${k===KIND?"on":""}" onclick="pickKind('${k}')">${v.i}${v.t}</button>`).join("")}</div>
-   <label class="f"><span>العنوان</span><input id="ti" maxlength="200" placeholder="مثال: تحديد الوحدة الثانية"></label>
-   <div id="src"></div>${nameField()}
+   <div class="kinds">
+     <button data-m="file" class="on" onclick="pickMode('file')">${KINDS.image.i}صورة أو ملف</button>
+     <button data-m="link" onclick="pickMode('link')">${KINDS.link.i}رابط</button>
+     <button data-m="note" onclick="pickMode('note')">${KINDS.note.i}ملاحظة</button>
+   </div>
+   <div id="src"></div>
+   <label class="f"><span>وش هذا؟ (اختياري)</span><input id="ti" maxlength="200" placeholder="مثال: ورقة مراجعة الوحدة الثانية"></label>
+   ${nameField()}
    <button class="go" id="go" onclick="saveItem('${eid}')">إضافة</button>`);
-  pickKind(KIND);
+  pickMode("file");
 }
-function pickKind(k){
-  KIND=k;FILE=null;
-  document.querySelectorAll(".kinds button").forEach(b=>b.classList.toggle("on",b.dataset.k===k));
+function pickMode(m){
+  MODE=m;FILES=[];
+  document.querySelectorAll(".kinds button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
   let s="";
-  if(k==="link") s=`<label class="f"><span>الرابط</span><input id="ur" type="url" inputmode="url" dir="ltr" style="text-align:left" placeholder="https://"></label>`;
-  else if(k==="note") s=`<label class="f"><span>الملاحظة</span><textarea id="nt" maxlength="3000"></textarea></label>`;
-  else { const acc=k==="image"?"image/*":k==="slides"?".pdf,.ppt,.pptx,image/*":".pdf,.doc,.docx,image/*";
-    s=`<label class="file" id="fl"><input type="file" accept="${acc}" onchange="pickFile(this)"><span id="fn">📎 اختاري ملف أو صورة (حتى 25MB)</span></label>
-       <label class="f" style="margin-top:10px"><span>أو ألصقي رابط</span><input id="ur" type="url" inputmode="url" dir="ltr" style="text-align:left" placeholder="https://"></label>
-       <label class="f"><span>ملاحظة (اختياري)</span><input id="nt" maxlength="3000" placeholder="مثال: من صفحة 20 إلى 35"></label>`}
+  if(m==="file") s=`<label class="file" id="fl" style="padding:22px"><input type="file" multiple accept="image/*,.pdf,.doc,.docx,.ppt,.pptx" onchange="pickFile(this)"><span id="fn" style="font-size:16px;font-weight:700;color:var(--ink)">📎 اضغطي واختاري من الصور أو الملفات</span><br><small style="color:#97a39d">تقدرين تختارين أكثر من صورة مرة وحدة</small></label>`;
+  else if(m==="link") s=`<label class="f"><span>الرابط</span><input id="ur" type="url" inputmode="url" dir="ltr" style="text-align:left" placeholder="https://"></label>`;
+  else s=`<label class="f"><span>الملاحظة</span><textarea id="nt" maxlength="3000" placeholder="مثال: المعلمة قالت التركيز على الكلمات الصعبة"></textarea></label>`;
   $("#src").innerHTML=s;
 }
-function pickFile(inp){FILE=inp.files[0]||null;$("#fn").textContent=FILE?"✓ "+FILE.name:"📎 اختاري ملف"}
+function pickFile(inp){FILES=[...inp.files];$("#fn").textContent=FILES.length?(FILES.length===1?"✓ "+FILES[0].name:`✓ ${FILES.length} ملفات`):"📎 اضغطي واختاري من الصور أو الملفات"}
+function kindOf(f){const n=f.name.toLowerCase();if((f.type||"").startsWith("image/")||/\.(heic|heif|jpe?g|png|webp)$/.test(n))return"image";if(/\.(pptx?|key)$/.test(n))return"slides";return"worksheet"}
 async function upload(f){
   if(f.size>25*1024*1024)throw new Error("الملف أكبر من 25MB");
   const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
@@ -268,20 +271,27 @@ async function upload(f){
   return `${SB}/storage/v1/object/public/marja/${path}`;
 }
 async function saveItem(eid){
-  const ti=$("#ti").value.trim(); if(!ti){toast("اكتبي العنوان");return}
+  const ti=$("#ti").value.trim();
   let url=($("#ur")?.value||"").trim(), note=($("#nt")?.value||"").trim();
-  if(KIND==="note"&&!note){toast("اكتبي الملاحظة");return}
-  if(KIND!=="note"&&!FILE&&!url){toast("اختاري ملف أو ألصقي رابط");return}
+  if(MODE==="file"&&!FILES.length){toast("اختاري صورة أو ملف");return}
+  if(MODE==="link"&&!url){toast("ألصقي الرابط");return}
+  if(MODE==="note"&&!note){toast("اكتبي الملاحظة");return}
   if(url&&!/^https:\/\//i.test(url)){ if(/^http:\/\//i.test(url))url=url.replace(/^http:/i,"https:"); else url="https://"+url }
   const au=$("#au").value.trim(); ls.set("marja_name",au);
-  const g=$("#go"); g.disabled=true; g.textContent="جارٍ الإضافة…";
+  const g=$("#go"); g.disabled=true;
+  const jobs = MODE==="file" ? FILES.map((f,i)=>({f,kind:kindOf(f),title:(ti||KINDS[kindOf(f)].t)+(FILES.length>1?` (${i+1})`:"")}))
+             : [{kind:MODE,title:ti||(MODE==="link"?"رابط":"ملاحظة"),url:MODE==="link"?url:null,note:MODE==="note"?note:null}];
+  const t=ls.get("marja_tok",{}); let first=null;
   try{
-    if(FILE) url=await upload(FILE);
-    const r=await rpc("marja_add_item",{p_slug:slug,p_exam:eid,p_kind:KIND,p_title:ti,p_url:url||null,p_note:note||null,p_author:au||null});
-    const t=ls.get("marja_tok",{}); t[r.id]=r.del_token; ls.set("marja_tok",t);
-    SEEN[r.id]=1; ls.set("marja_seen_"+slug,SEEN); notify({item_id:r.id});
+    for(let i=0;i<jobs.length;i++){
+      const j=jobs[i]; g.textContent=jobs.length>1?`جارٍ الرفع ${i+1} من ${jobs.length}…`:"جارٍ الإضافة…";
+      if(j.f) j.url=await upload(j.f);
+      const r=await rpc("marja_add_item",{p_slug:slug,p_exam:eid,p_kind:j.kind,p_title:j.title,p_url:j.url||null,p_note:j.note||null,p_author:au||null});
+      t[r.id]=r.del_token; SEEN[r.id]=1; if(!first)first=r.id;
+    }
+    ls.set("marja_tok",t); ls.set("marja_seen_"+slug,SEEN); notify({item_id:first});
     closeSheet(); toast("تمت الإضافة ✓"); OPEN=eid; await load();
-  }catch(e){g.disabled=false;g.textContent="إضافة";toast(e.message&&e.message.length<40?e.message:"تعذّرت الإضافة")}
+  }catch(e){ls.set("marja_tok",t);g.disabled=false;g.textContent="إضافة";toast(e.message&&e.message.length<40?e.message:"تعذّرت الإضافة");load()}
 }
 async function delItem(id){
   if(!confirm("حذف هذا المرفق؟"))return;
