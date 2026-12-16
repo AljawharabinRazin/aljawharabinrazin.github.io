@@ -175,13 +175,17 @@ function render(){
   document.title=b.title+" · مَرجِع";
   const up=ex.filter(e=>e.exam_date&&left(parse(e.exam_date))>=0);
   const nx=up[0];
+  const EXP=b.expires_at?new Date(b.expires_at):null; window.EXPIRED=!!(EXP&&EXP<new Date());
+  const daysLeft=EXP?Math.ceil((EXP-new Date())/864e5):null;
   const done=ls.get("marja_done",{});
   let h=`<header>
     <a class="brand" href="./" style="text-decoration:none"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</a>
     <h1>${esc(b.title)}</h1>${b.subtitle?`<div class="sub">${esc(b.subtitle)}</div>`:""}
     <div class="share"><button class="chip dark" onclick="share()"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شاركي الرابط</button>
-    <button class="chip" onclick="addExamSheet()">+ مادة</button>${installChip()}${bellChip()}</div>
+    ${EXPIRED?"":`<button class="chip" onclick="addExamSheet()">+ مادة</button>`}${installChip()}${bellChip()}</div>
   </header>`;
+  if(EXPIRED) h+=`<div class="next" style="background:var(--pop)"><div class="t"><strong>انتهت مدة الصفحة</strong><small>تقدرون تشوفون كل شي، والإضافة تفتح بعد التجديد</small><a class="chip" style="margin-top:10px;color:var(--ink)" href="https://atharteachers.com/#p/marja">جدّدي من أثر</a></div></div>`;
+  else if(daysLeft!==null&&daysLeft<=7) h+=`<div class="sub" style="margin-top:12px;color:var(--pop);font-weight:700">باقي ${daysLeft} أيام على نهاية مدة الصفحة · <a href="https://atharteachers.com/#p/marja" style="color:inherit">جدّدي من أثر</a></div>`;
   if(nx){const n=left(parse(nx.exam_date));
     h+=`<div class="next"><div class="n">${n===0?"!":n}</div><div class="t"><small>${n===0?"اختبار اليوم":"أقرب اختبار · "+(n===1?"بكرة":"باقي "+n+(n<=10?" أيام":" يوم"))}</small><strong>${esc(nx.subject_ar)}</strong><small>${dayName(parse(nx.exam_date))} ${greg(parse(nx.exam_date))}</small></div></div>`}
   h+=`<div class="list">`;
@@ -194,20 +198,20 @@ function render(){
     h+=`<section class="ex ${past?"past":""} ${open?"open":""}" id="e_${e.id}" style="--c:${c}">
       <div class="tab">${d?`<span class="d">${d.getDate()}</span><span class="m">${d.toLocaleDateString("ar-u-nu-latn",{month:"short"})}</span>`:"—"}</div>
       <button class="head" onclick="toggle('${e.id}')">
-        <div class="nm"><strong>${esc(e.subject_ar)}</strong><span>${d?dayName(d)+" · "+hijri(d):""}</span>${e.exam_time?`<span style="display:block">${esc(e.exam_time)}</span>`:""}</div>
+        <div class="nm"><strong>${esc(e.subject_ar)}</strong><span>${d?dayName(d)+"، "+hijri(d):""}</span>${e.exam_time?`<span style="display:block">${esc(e.exam_time)}</span>`:""}</div>
         <div style="text-align:left"><div class="badge ${n===0?"today":""}">${n===null?"":leftTxt(n)}</div>
         <div class="cnt" style="justify-content:flex-end;margin-top:4px">${nNew&&FIRSTSEEN?`<span class="dot"></span>${nNew} جديد · `:""}${e.items.length?`${cntDone}/${e.items.length} ✓`:""}</div></div>
       </button>
       <div class="body">
-        <div class="lbl">ايش نذاكر؟ <button class="edit" onclick="focusSheet('${e.id}')">${e.focus?"تعديل":"اكتبي"}</button></div>
+        <div class="lbl">ايش نذاكر؟ <button class="edit" ${EXPIRED?"hidden":""} onclick="focusSheet('${e.id}')">${e.focus?"تعديل":"اكتبي"}</button></div>
         <div class="focus ${e.focus?"":"empty"}">${e.focus?esc(e.focus):"ما أحد كتب للحين… اكتبي الدروس المطلوبة ونقاط التركيز"}</div>
         ${e.focus_at?`<div class="meta">آخر تحديث${e.focus_by?" من "+esc(e.focus_by):""} · ${new Date(e.focus_at).toLocaleDateString("ar-u-nu-latn",{day:"numeric",month:"short"})}</div>`:""}
         <div class="lbl">المرفقات</div>
         <div class="items">${e.items.length?e.items.map(it=>item(it,done)).join(""):'<div class="emptyitems">لا يوجد مرفقات بعد</div>'}</div>
-        <button class="add" onclick="addSheet('${e.id}')">+ أضيفي ورقة عمل، تحديد، صورة، عرض أو رابط</button>
+        <button class="add" ${EXPIRED?"hidden":""} onclick="addSheet('${e.id}')">+ أضيفي ورقة عمل، تحديد، صورة، عرض أو رابط</button>
       </div></section>`;
   });
-  h+=`</div><div class="foot">أي أم معها الرابط تقدر تضيف وتعدّل · ✓ علامة المذاكرة تظهر لك أنتِ فقط</div>`;
+  h+=`</div><div class="foot">أي أم معها الرابط تقدر تضيف وتعدّل · ✓ علامة المذاكرة تظهر لك أنتِ فقط<br><a href="https://atharteachers.com/#p/marja" style="color:inherit">مَرجِع من متجر أثر</a></div>`;
   $("#app").innerHTML=h;
 }
 function item(it,done){
@@ -291,7 +295,7 @@ async function saveItem(eid){
     }
     ls.set("marja_tok",t); ls.set("marja_seen_"+slug,SEEN); notify({item_id:first});
     closeSheet(); toast("تمت الإضافة ✓"); OPEN=eid; await load();
-  }catch(e){ls.set("marja_tok",t);g.disabled=false;g.textContent="إضافة";toast(e.message&&e.message.length<40?e.message:"تعذّرت الإضافة");load()}
+  }catch(e){ls.set("marja_tok",t);g.disabled=false;g.textContent="إضافة";toast(/expired/.test(e.message)?"انتهت مدة الصفحة":(e.message&&e.message.length<40?e.message:"تعذّرت الإضافة"));load()}
 }
 async function delItem(id){
   if(!confirm("حذف هذا المرفق؟"))return;
@@ -387,23 +391,28 @@ function home(){
     <div class="how"><div><b>1</b>أنشئي صفحة فصلك واكتبي المواد والمواعيد</div><div><b>2</b>شاركي الرابط في قروب الأمهات</div><div><b>3</b>كل أم تضيف ورقة عمل، تحديد، صورة، عرض أو رابط</div></div>
     ${mine.length?`<div class="panel"><div class="lbl" style="--c:var(--ink)">صفحاتي</div>${mine.map(m=>`<a class="it" style="margin-bottom:6px;--c:var(--ink)" href="?b=${esc(m.s)}"><span class="tx"><b>${esc(m.t)}</b></span>←</a>`).join("")}</div>`:""}
     <div class="panel">
+      <label class="f"><span>كود الشراء</span><input id="cd" dir="ltr" style="text-align:center;letter-spacing:3px;font-weight:700;text-transform:uppercase" maxlength="12" placeholder="XXXX-XXXX"></label>
+      <div class="sub" style="margin:-4px 0 12px;font-size:14px">ما عندك كود؟ <a href="https://atharteachers.com/#p/marja" style="color:var(--pop);font-weight:700">اشتريه من أثر</a>، وكود واحد يكفي القروب كامل طول الفصل الدراسي.</div>
       <label class="f"><span>اسم الفصل</span><input id="bt" maxlength="100" placeholder="مثال: الصف الثالث ب"></label>
       <label class="f"><span>وصف (اختياري)</span><input id="bs" maxlength="120" placeholder="مثال: اختبارات الفصل الأول"></label>
       <div class="lbl" style="--c:var(--ink)">المواد ومواعيدها</div>
       <div class="rows" id="rows"></div>
       <button class="ghost" onclick="row()">+ مادة</button>
       <button class="go" id="go" onclick="createBoard()">إنشاء الصفحة</button>
-    </div><div class="foot">مَرجِع</div>`;
+    </div><div class="foot"><a href="https://atharteachers.com/#p/marja" style="color:inherit">مَرجِع من متجر أثر</a></div>`;
   row();row();row();
 }
 function row(){const d=document.createElement("div");d.className="r";d.innerHTML=`<input placeholder="المادة" maxlength="80"><input type="date"><button class="x" onclick="this.parentNode.remove()">×</button>`;$("#rows").appendChild(d)}
 async function createBoard(){
+  const cd=$("#cd").value.trim().toUpperCase(); if(!cd){toast("اكتبي كود الشراء");return}
   const t=$("#bt").value.trim(); if(!t){toast("اكتبي اسم الفصل");return}
   const rows=[...document.querySelectorAll("#rows .r")].map(r=>[r.children[0].value.trim(),r.children[1].value]).filter(r=>r[0]);
   if(!rows.length){toast("أضيفي مادة وحدة على الأقل");return}
   const g=$("#go");g.disabled=true;g.textContent="جارٍ الإنشاء…";
   try{
-    const s=await rpc("marja_create_board",{p_title:t,p_subtitle:$("#bs").value.trim()||null});
+    let s; try{ s=await rpc("marja_create_board",{p_title:t,p_subtitle:$("#bs").value.trim()||null,p_code:cd}); }catch(e){ g.disabled=false;g.textContent="إنشاء الصفحة"; toast(/invalid_code/.test(e.message)?"الكود غير صحيح":"تعذّر الإنشاء"); return }
+    const existing=(await rpc("marja_get",{p_slug:s})).exams.length;
+    if(existing){ location.href="?b="+s; return }
     for(const [ar,dt] of rows) await rpc("marja_add_exam",{p_slug:s,p_ar:ar,p_en:null,p_date:dt||null,p_time:null});
     const m=ls.get("marja_boards",[]);m.unshift({s,t});ls.set("marja_boards",m);
     location.href="?b="+s;
