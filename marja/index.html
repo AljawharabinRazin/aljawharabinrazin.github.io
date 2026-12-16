@@ -6,6 +6,13 @@
 <title>مَرجِع · مذاكرة الاختبارات</title>
 <meta name="description" content="مرجع مشترك لأمهات الفصل: مواعيد الاختبارات وما يُذاكر لكل مادة">
 <meta name="theme-color" content="#1d3b34">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="مَرجِع">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap" rel="stylesheet">
@@ -33,8 +40,8 @@ header{padding:26px 0 10px}
 .brand i{width:10px;height:22px;background:var(--pop);border-radius:2px;display:inline-block;transform:skewX(-12deg)}
 h1{font-family:"Lalezar";font-weight:400;font-size:44px;line-height:1.15;margin-top:14px}
 .sub{color:var(--ink2);font-size:15px}
-.share{margin-top:14px;display:flex;gap:8px}
-.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);font-weight:500;font-size:14px;background:var(--card)}
+.share{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);font-weight:500;font-size:14px;background:var(--card)}
 .chip.dark{background:var(--ink);color:#fff}
 
 /* next exam strip */
@@ -68,6 +75,8 @@ h1{font-family:"Lalezar";font-weight:400;font-size:44px;line-height:1.15;margin-
 .edit{font-size:13px;font-weight:500;color:var(--ink);text-decoration:underline;text-underline-offset:3px}
 .items{display:grid;grid-template-columns:1fr;gap:8px}
 .it{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;text-decoration:none;color:inherit}
+.it{position:relative}.it.new::before{content:"جديد";position:absolute;top:-8px;left:10px;background:var(--pop);color:#fff;font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--pop);display:inline-block}
 .it .ic{width:40px;height:40px;flex:none;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 12%,#fff);color:var(--c);overflow:hidden}
 .it .ic img{width:100%;height:100%;object-fit:cover}
 .it .tx{flex:1;min-width:0}
@@ -144,6 +153,7 @@ async function rpc(fn,args){
 }
 const slug=new URLSearchParams(location.search).get("b");
 let DATA=null, OPEN=ls.get("marja_open_"+slug,null);
+let SEEN=ls.get("marja_seen_"+slug,null), FIRSTSEEN=!!SEEN; if(!SEEN)SEEN={};
 
 const today=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
 const parse=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
@@ -157,6 +167,7 @@ function leftTxt(n){if(n<0)return "انتهى";if(n===0)return "اليوم";if(n
 async function load(){
   try{DATA=await rpc("marja_get",{p_slug:slug})}catch(e){$("#app").innerHTML='<div class="loading">تعذّر التحميل، حدّثي الصفحة</div>';return}
   if(!DATA.board){$("#app").innerHTML='<div class="loading">الرابط غير صحيح</div>';return}
+  if(!FIRSTSEEN){DATA.exams.forEach(e=>e.items.forEach(it=>SEEN[it.id]=1));ls.set("marja_seen_"+slug,SEEN);FIRSTSEEN=true}
   render();
 }
 function render(){
@@ -166,10 +177,10 @@ function render(){
   const nx=up[0];
   const done=ls.get("marja_done",{});
   let h=`<header>
-    <div class="brand"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</div>
+    <a class="brand" href="./" style="text-decoration:none"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</a>
     <h1>${esc(b.title)}</h1>${b.subtitle?`<div class="sub">${esc(b.subtitle)}</div>`:""}
     <div class="share"><button class="chip dark" onclick="share()"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شاركي الرابط</button>
-    <button class="chip" onclick="addExamSheet()">+ مادة</button></div>
+    <button class="chip" onclick="addExamSheet()">+ مادة</button>${installChip()}${bellChip()}</div>
   </header>`;
   if(nx){const n=left(parse(nx.exam_date));
     h+=`<div class="next"><div class="n">${n===0?"!":n}</div><div class="t"><small>${n===0?"اختبار اليوم":"أقرب اختبار · "+(n===1?"بكرة":"باقي "+n+(n<=10?" أيام":" يوم"))}</small><strong>${esc(nx.subject_ar)}</strong><small>${dayName(parse(nx.exam_date))} ${greg(parse(nx.exam_date))}</small></div></div>`}
@@ -179,12 +190,13 @@ function render(){
     const d=e.exam_date?parse(e.exam_date):null, n=d?left(d):null;
     const past=n!==null&&n<0, open=OPEN===e.id;
     const cntDone=e.items.filter(it=>done[it.id]).length;
+    const nNew=e.items.filter(it=>!SEEN[it.id]).length;
     h+=`<section class="ex ${past?"past":""} ${open?"open":""}" id="e_${e.id}" style="--c:${c}">
       <div class="tab">${d?`<span class="d">${d.getDate()}</span><span class="m">${d.toLocaleDateString("ar-u-nu-latn",{month:"short"})}</span>`:"—"}</div>
       <button class="head" onclick="toggle('${e.id}')">
         <div class="nm"><strong>${esc(e.subject_ar)}</strong><span>${d?dayName(d)+" · "+hijri(d):""}</span>${e.exam_time?`<span style="display:block">${esc(e.exam_time)}</span>`:""}</div>
         <div style="text-align:left"><div class="badge ${n===0?"today":""}">${n===null?"":leftTxt(n)}</div>
-        <div class="cnt" style="justify-content:flex-end;margin-top:4px">${e.items.length?`${cntDone}/${e.items.length} ✓`:""}</div></div>
+        <div class="cnt" style="justify-content:flex-end;margin-top:4px">${nNew&&FIRSTSEEN?`<span class="dot"></span>${nNew} جديد · `:""}${e.items.length?`${cntDone}/${e.items.length} ✓`:""}</div></div>
       </button>
       <div class="body">
         <div class="lbl">ايش نذاكر؟ <button class="edit" onclick="focusSheet('${e.id}')">${e.focus?"تعديل":"اكتبي"}</button></div>
@@ -204,11 +216,12 @@ function item(it,done){
   const isImg=it.url&&/\.(jpe?g|png|webp)(\?|$)/i.test(it.url);
   const inner=`<span class="ic">${isImg?`<img src="${esc(it.url)}" alt="" loading="lazy">`:k.i}</span>
     <span class="tx"><b>${esc(it.title)}</b>${it.note?`<p>${esc(it.note)}</p>`:""}<small>${k.t}${it.author?" · "+esc(it.author):""}</small></span>`;
-  return `<div class="it">${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener" style="display:contents">${inner}</a>`:inner}
+  return `<div class="it ${FIRSTSEEN&&!SEEN[it.id]?"new":""}">${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener" style="display:contents">${inner}</a>`:inner}
     ${mine?`<button class="del" onclick="delItem('${it.id}')">حذف</button>`:""}
     <button class="done ${done[it.id]?"on":""}" onclick="tick('${it.id}')" aria-label="ذاكرناه">✓</button></div>`;
 }
-function toggle(id){OPEN=OPEN===id?null:id;ls.set("marja_open_"+slug,OPEN);render();if(OPEN)document.getElementById("e_"+id).scrollIntoView({behavior:"smooth",block:"start"})}
+function markSeen(eid){const e=DATA.exams.find(x=>x.id===eid);if(!e)return;e.items.forEach(it=>SEEN[it.id]=1);ls.set("marja_seen_"+slug,SEEN)}
+function toggle(id){if(OPEN)markSeen(OPEN);OPEN=OPEN===id?null:id;ls.set("marja_open_"+slug,OPEN);render();if(OPEN)document.getElementById("e_"+id).scrollIntoView({behavior:"smooth",block:"start"})}
 function tick(id){const d=ls.get("marja_done",{});d[id]=!d[id];ls.set("marja_done",d);render()}
 async function share(){
   const url=location.origin+location.pathname+"?b="+slug;
@@ -266,6 +279,7 @@ async function saveItem(eid){
     if(FILE) url=await upload(FILE);
     const r=await rpc("marja_add_item",{p_slug:slug,p_exam:eid,p_kind:KIND,p_title:ti,p_url:url||null,p_note:note||null,p_author:au||null});
     const t=ls.get("marja_tok",{}); t[r.id]=r.del_token; ls.set("marja_tok",t);
+    SEEN[r.id]=1; ls.set("marja_seen_"+slug,SEEN); notify({item_id:r.id});
     closeSheet(); toast("تمت الإضافة ✓"); OPEN=eid; await load();
   }catch(e){g.disabled=false;g.textContent="إضافة";toast(e.message&&e.message.length<40?e.message:"تعذّرت الإضافة")}
 }
@@ -283,7 +297,7 @@ function focusSheet(eid){
 async function saveFocus(eid){
   const au=$("#au").value.trim(); ls.set("marja_name",au);
   const g=$("#go");g.disabled=true;
-  try{await rpc("marja_set_focus",{p_slug:slug,p_exam:eid,p_focus:$("#fc").value.trim(),p_by:au||null});closeSheet();toast("انحفظ ✓");load()}catch(e){g.disabled=false;toast("تعذّر الحفظ")}
+  try{await rpc("marja_set_focus",{p_slug:slug,p_exam:eid,p_focus:$("#fc").value.trim(),p_by:au||null});closeSheet();toast("انحفظ ✓");notify({kind:"focus",exam_id:eid});load()}catch(e){g.disabled=false;toast("تعذّر الحفظ")}
 }
 function addExamSheet(){
   openSheet(`<h3>إضافة مادة</h3>
@@ -297,12 +311,69 @@ async function saveExam(){
   try{await rpc("marja_add_exam",{p_slug:slug,p_ar:ar,p_en:null,p_date:$("#dt").value||null,p_time:$("#tm").value.trim()||null});closeSheet();toast("انضافت ✓");load()}catch(e){toast("تعذّرت الإضافة")}
 }
 
+/* ---------- install as app ---------- */
+const STANDALONE=matchMedia("(display-mode: standalone)").matches||navigator.standalone===true;
+let DEFER=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();DEFER=e});
+function installChip(){return STANDALONE?"":`<button class="chip" style="border-color:var(--pop);color:var(--pop)" onclick="install()">📲 ثبّتيه</button>`}
+async function install(){
+  if(DEFER){DEFER.prompt();await DEFER.userChoice;DEFER=null;return}
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const share='<svg viewBox="0 0 24 24" style="vertical-align:-4px"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg>';
+  openSheet(`<h3>ثبّتي مَرجِع على جوالك</h3>
+   <div class="how" style="margin-top:6px">${ios?
+   `<div><b>1</b><span>اضغطي زر المشاركة ${share} تحت في سفاري</span></div>
+    <div><b>2</b><span>انزلي واختاري «إضافة إلى الشاشة الرئيسية»</span></div>
+    <div><b>3</b><span>اضغطي «إضافة»… ويطلع لك مثل التطبيق</span></div>`:
+   `<div><b>1</b><span>اضغطي النقاط الثلاث ⋮ فوق في المتصفح</span></div>
+    <div><b>2</b><span>اختاري «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»</span></div>`}</div>
+   ${ios&&/crios|fxios|instagram|fban|whatsapp|snapchat/i.test(navigator.userAgent)?'<p class="sub" style="margin-top:12px">افتحي الرابط في سفاري أول عشان يظهر لك خيار الإضافة.</p>':""}
+   <button class="go" style="margin-top:16px" onclick="closeSheet()">تمام</button>`);
+}
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+
+/* ---------- notifications ---------- */
+const VAPID="BMJ6djSP1DEG3HIZhBu-_C-KhYOm_v4Com0vbvj22awfLkrTetv6MmLxLHoxmKoNrNFVPj4uh7uWQLxBdu-oXdY";
+const pushOK=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const bellOn=()=>ls.get("marja_bell",{})[slug]&&window.Notification&&Notification.permission==="granted";
+function bellChip(){return bellOn()?`<button class="chip" onclick="bellSheet()">🔔 التنبيهات شغالة</button>`:`<button class="chip dark" style="background:var(--pop);border-color:var(--pop)" onclick="bellSheet()">🔔 فعّلي التنبيهات</button>`}
+function b64u(s){s=s.replace(/-/g,"+").replace(/_/g,"/");s+="===".slice((s.length+3)%4);return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function mySub(){if(!pushOK())return null;const r=await navigator.serviceWorker.ready;return r.pushManager.getSubscription()}
+function bellSheet(){
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(!pushOK()||(ios&&!STANDALONE)){
+    openSheet(`<h3>التنبيهات</h3><p class="sub" style="margin-bottom:12px">عشان يوصلك تنبيه كل ما أم أضافت ملف، ثبّتي مَرجِع على جوالك أول، وافتحيه من الأيقونة واضغطي «فعّلي التنبيهات».</p><button class="go" onclick="closeSheet();install()">كيف أثبّته؟</button>`);return}
+  if(bellOn()){openSheet(`<h3>التنبيهات شغالة 🔔</h3><p class="sub" style="margin-bottom:12px">يوصلك تنبيه كل ما أم أضافت ملف أو كتبت ايش نذاكر في ${esc(DATA.board.title)}.</p><button class="go" onclick="bell(false)" style="background:#fff;color:var(--ink);border:1.5px solid var(--ink)">إيقاف التنبيهات</button>`);return}
+  bell(true);
+}
+async function bell(on){
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    let sub=await reg.pushManager.getSubscription();
+    if(on){
+      const p=await Notification.requestPermission(); if(p!=="granted"){toast("التنبيهات مقفلة من إعدادات الجوال");return}
+      if(!sub) sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(VAPID)});
+    }
+    if(sub){const j=sub.toJSON();await rpc("marja_subscribe",{p_slug:slug,p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth,p_on:on})}
+    const m=ls.get("marja_bell",{});m[slug]=on;ls.set("marja_bell",m);
+    closeSheet();toast(on?"تم تفعيل التنبيهات 🔔":"انقفلت التنبيهات");render();
+  }catch(e){toast("تعذّر تفعيل التنبيهات")}
+}
+async function notify(x){
+  try{const s=await mySub();
+    fetch(`${SB}/functions/v1/marja-notify`,{method:"POST",headers:{...H,"Content-Type":"application/json"},body:JSON.stringify({slug,sender:s?s.endpoint:null,...x})});
+  }catch(e){}
+}
+/* live refresh: new files from other moms show without reloading */
+async function refresh(){if(!slug||document.hidden||$("#sheet").classList.contains("on"))return;try{const d=await rpc("marja_get",{p_slug:slug});if(JSON.stringify(d)!==JSON.stringify(DATA)){DATA=d;render()}}catch(e){}}
+if(slug){setInterval(refresh,30000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()})}
+
 /* ---------- create a board (home) ---------- */
 function home(){
   document.title="مَرجِع · مذاكرة الاختبارات";
   const mine=ls.get("marja_boards",[]);
   $("#app").innerHTML=`<header><div class="brand"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</div>
-    <h1>مرجع واحد لكل أمهات الفصل</h1><div class="sub">كل مادة، موعد اختبارها، وايش يذاكرون بالضبط… وكل أم تضيف اللي عندها.</div></header>
+    <h1>مرجع واحد لكل أمهات الفصل</h1><div class="sub">كل مادة، موعد اختبارها، وايش يذاكرون بالضبط… وكل أم تضيف اللي عندها.</div><div class="share">${installChip()}</div></header>
     <div class="how"><div><b>1</b>أنشئي صفحة فصلك واكتبي المواد والمواعيد</div><div><b>2</b>شاركي الرابط في قروب الأمهات</div><div><b>3</b>كل أم تضيف ورقة عمل، تحديد، صورة، عرض أو رابط</div></div>
     ${mine.length?`<div class="panel"><div class="lbl" style="--c:var(--ink)">صفحاتي</div>${mine.map(m=>`<a class="it" style="margin-bottom:6px;--c:var(--ink)" href="?b=${esc(m.s)}"><span class="tx"><b>${esc(m.t)}</b></span>←</a>`).join("")}</div>`:""}
     <div class="panel">
@@ -329,7 +400,9 @@ async function createBoard(){
   }catch(e){g.disabled=false;g.textContent="إنشاء الصفحة";toast("تعذّر الإنشاء")}
 }
 
-if(slug){ const m=ls.get("marja_boards",[]); load().then(()=>{ if(DATA&&DATA.board&&!m.find(x=>x.s===slug)){m.push({s:slug,t:DATA.board.title});ls.set("marja_boards",m)} }); }
+if(slug) ls.set("marja_last",slug);
+if(!slug && new URLSearchParams(location.search).get("app") && ls.get("marja_last",null)){ location.replace("?b="+ls.get("marja_last")); }
+else if(slug){ const m=ls.get("marja_boards",[]); load().then(()=>{ if(DATA&&DATA.board&&!m.find(x=>x.s===slug)){m.push({s:slug,t:DATA.board.title});ls.set("marja_boards",m)} }); }
 else home();
 </script>
 </body>
