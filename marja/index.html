@@ -392,16 +392,21 @@ if(slug){setInterval(refresh,30000);document.addEventListener("visibilitychange"
 function home(){
   document.title="مَرجِع · مذاكرة الاختبارات";
   const mine=ls.get("marja_boards",[]);
+  const NEW=new URLSearchParams(location.search).has("new");
+  if(!NEW){
+    $("#app").innerHTML=`<header><div class="brand"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</div>
+      <h1>افتحي صفحة فصلك</h1></header>
+      <div class="panel">
+        <label class="f"><span>رابط الفصل</span><input id="gl" dir="ltr" style="text-align:left" placeholder="ألصقي الرابط من القروب"></label>
+        <button class="go" onclick="openLink()">فتح</button></div>
+      ${mine.length?`<div class="panel">${mine.map(m=>`<a class="it" style="margin-bottom:6px;--c:var(--ink)" href="?b=${esc(m.s)}"><span class="tx"><b>${esc(m.t)}</b></span>←</a>`).join("")}</div>`:""}`;
+    return;
+  }
   $("#app").innerHTML=`<header><div class="brand"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</div>
-    <h1>مرجع واحد لكل أمهات الفصل</h1><div class="sub">كل مادة، موعد اختبارها، وايش يذاكرون بالضبط… وكل أم تضيف اللي عندها.</div><div class="share">${installChip()}</div></header>
-    <div class="how"><div><b>1</b>أنشئي صفحة فصلك واكتبي المواد والمواعيد</div><div><b>2</b>شاركي الرابط في قروب الأمهات</div><div><b>3</b>كل أم تضيف ورقة عمل، تحديد، صورة، عرض أو رابط</div></div>
-    <div class="panel" style="border:2px solid var(--ink)"><div class="lbl" style="--c:var(--ink)">عندك رابط من القروب؟</div>
-      <label class="f"><input id="gl" dir="ltr" style="text-align:left" placeholder="ألصقي رابط الفصل هنا"></label>
-      <button class="go" onclick="openLink()">فتح صفحة الفصل</button></div>
-    ${mine.length?`<div class="panel"><div class="lbl" style="--c:var(--ink)">صفحاتي</div>${mine.map(m=>`<a class="it" style="margin-bottom:6px;--c:var(--ink)" href="?b=${esc(m.s)}"><span class="tx"><b>${esc(m.t)}</b></span>←</a>`).join("")}</div>`:""}
-    <div class="panel"><div class="lbl" style="--c:var(--ink);font-size:16px">صفحة جديدة لفصل آخر</div>
+    <h1>صفحة فصل جديدة</h1><div class="sub">اكتبي كود الشراء والمواد، وبعدها أرسلي الرابط لقروب الأمهات.</div></header>
+    <div class="panel">
       <label class="f"><span>كود الشراء</span><input id="cd" dir="ltr" style="text-align:center;letter-spacing:3px;font-weight:700;text-transform:uppercase" maxlength="12" placeholder="XXXX-XXXX"></label>
-      <div class="sub" style="margin:-4px 0 12px;font-size:14px">ما عندك كود؟ <a href="https://atharteachers.com/#p/marja" style="color:var(--pop);font-weight:700">اشتريه من أثر</a>، وكود واحد يكفي القروب كامل طول الفصل الدراسي.</div>
+      <div class="sub" style="margin:-4px 0 12px;font-size:14px">ما عندك كود؟ <a href="https://atharteachers.com/#p/marja" style="color:var(--pop);font-weight:700">اشتريه من أثر</a></div>
       <label class="f"><span>اسم الفصل</span><input id="bt" maxlength="100" placeholder="مثال: الصف الثالث ب"></label>
       <label class="f"><span>وصف (اختياري)</span><input id="bs" maxlength="120" placeholder="مثال: اختبارات الفصل الأول"></label>
       <div class="lbl" style="--c:var(--ink)">المواد ومواعيدها</div>
