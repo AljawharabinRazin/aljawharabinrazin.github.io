@@ -350,7 +350,12 @@ async function install(){
    ${ios&&/crios|fxios|instagram|fban|whatsapp|snapchat/i.test(navigator.userAgent)?'<p class="sub" style="margin-top:12px">افتحي الرابط في سفاري أول عشان يظهر لك خيار الإضافة.</p>':""}
    <button class="go" style="margin-top:16px" onclick="closeSheet()">تمام</button>`);
 }
-if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
+/* self-update: installed apps resume without reloading, so check for a newer build whenever the app comes back */
+const BUILD="9";
+async function checkBuild(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j.v&&j.v!==BUILD&&!$("#sheet").classList.contains("on")){const k="marja_reloaded_"+j.v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkBuild()});
+addEventListener("pageshow",checkBuild); setInterval(checkBuild,300000);
 
 /* ---------- notifications ---------- */
 const VAPID="BMJ6djSP1DEG3HIZhBu-_C-KhYOm_v4Com0vbvj22awfLkrTetv6MmLxLHoxmKoNrNFVPj4uh7uWQLxBdu-oXdY";
