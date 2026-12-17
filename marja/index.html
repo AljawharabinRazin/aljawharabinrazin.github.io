@@ -131,6 +131,11 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 <div class="toast" id="toast"></div>
 
 <script>
+(function(){var b=new URLSearchParams(location.search).get("b");if(!b)return;
+ var base=location.origin+location.pathname;
+ var m={name:"مَرجِع",short_name:"مَرجِع",lang:"ar",dir:"rtl",start_url:base+"?b="+b,scope:base,display:"standalone",background_color:"#f3f1e8",theme_color:"#1d3b34",
+ icons:[{src:base+"icon-192.png",sizes:"192x192",type:"image/png"},{src:base+"icon-512.png",sizes:"512x512",type:"image/png"},{src:base+"icon-maskable.png",sizes:"512x512",type:"image/png",purpose:"maskable"}]};
+ var l=document.querySelector('link[rel="manifest"]');if(l)l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));})();
 const SB="https://gtgnekbrkczlszrwwuaz.supabase.co";
 const KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd0Z25la2Jya2N6bHN6cnd3dWF6Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTE1NTg2OTksImV4cCI6MjEwNzEzNDY5OX0.LbGGuYS6sOUZSkjTLaMnH6PMIi0yDzfSVT_fx3iR1ng";
 const H={apikey:KEY,Authorization:"Bearer "+KEY};
@@ -389,8 +394,11 @@ function home(){
   $("#app").innerHTML=`<header><div class="brand"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</div>
     <h1>مرجع واحد لكل أمهات الفصل</h1><div class="sub">كل مادة، موعد اختبارها، وايش يذاكرون بالضبط… وكل أم تضيف اللي عندها.</div><div class="share">${installChip()}</div></header>
     <div class="how"><div><b>1</b>أنشئي صفحة فصلك واكتبي المواد والمواعيد</div><div><b>2</b>شاركي الرابط في قروب الأمهات</div><div><b>3</b>كل أم تضيف ورقة عمل، تحديد، صورة، عرض أو رابط</div></div>
+    <div class="panel" style="border:2px solid var(--ink)"><div class="lbl" style="--c:var(--ink)">عندك رابط من القروب؟</div>
+      <label class="f"><input id="gl" dir="ltr" style="text-align:left" placeholder="ألصقي رابط الفصل هنا"></label>
+      <button class="go" onclick="openLink()">فتح صفحة الفصل</button></div>
     ${mine.length?`<div class="panel"><div class="lbl" style="--c:var(--ink)">صفحاتي</div>${mine.map(m=>`<a class="it" style="margin-bottom:6px;--c:var(--ink)" href="?b=${esc(m.s)}"><span class="tx"><b>${esc(m.t)}</b></span>←</a>`).join("")}</div>`:""}
-    <div class="panel">
+    <div class="panel"><div class="lbl" style="--c:var(--ink);font-size:16px">صفحة جديدة لفصل آخر</div>
       <label class="f"><span>كود الشراء</span><input id="cd" dir="ltr" style="text-align:center;letter-spacing:3px;font-weight:700;text-transform:uppercase" maxlength="12" placeholder="XXXX-XXXX"></label>
       <div class="sub" style="margin:-4px 0 12px;font-size:14px">ما عندك كود؟ <a href="https://atharteachers.com/#p/marja" style="color:var(--pop);font-weight:700">اشتريه من أثر</a>، وكود واحد يكفي القروب كامل طول الفصل الدراسي.</div>
       <label class="f"><span>اسم الفصل</span><input id="bt" maxlength="100" placeholder="مثال: الصف الثالث ب"></label>
@@ -402,6 +410,7 @@ function home(){
     </div><div class="foot"><a href="https://atharteachers.com/#p/marja" style="color:inherit">مَرجِع من متجر أثر</a></div>`;
   row();row();row();
 }
+function openLink(){const v=$("#gl").value.trim();const m=v.match(/[?&]b=([a-z0-9]{6,20})/i)||v.match(/^([a-z0-9]{10})$/i);if(!m){toast("الرابط غير صحيح");return}location.href="?b="+m[1]}
 function row(){const d=document.createElement("div");d.className="r";d.innerHTML=`<input placeholder="المادة" maxlength="80"><input type="date"><button class="x" onclick="this.parentNode.remove()">×</button>`;$("#rows").appendChild(d)}
 async function createBoard(){
   const cd=$("#cd").value.trim().toUpperCase(); if(!cd){toast("اكتبي كود الشراء");return}
