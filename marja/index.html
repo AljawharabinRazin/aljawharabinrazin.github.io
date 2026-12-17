@@ -133,7 +133,7 @@ svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.8;stroke
 <script>
 (function(){var b=new URLSearchParams(location.search).get("b");if(!b)return;
  var base=location.origin+location.pathname;
- var m={name:"مَرجِع",short_name:"مَرجِع",lang:"ar",dir:"rtl",start_url:base+"?b="+b,scope:base,display:"standalone",background_color:"#f3f1e8",theme_color:"#1d3b34",
+ var m={name:"مَرجِع",short_name:"مَرجِع",lang:"ar",dir:"rtl",start_url:base+"?b="+b+((new URLSearchParams(location.search).has("own")||(function(){try{return JSON.parse(localStorage.getItem("marja_own")||"{}")[b]}catch(e){return 0}})())?"&own=1":""),scope:base,display:"standalone",background_color:"#f3f1e8",theme_color:"#1d3b34",
  icons:[{src:base+"icon-192.png",sizes:"192x192",type:"image/png"},{src:base+"icon-512.png",sizes:"512x512",type:"image/png"},{src:base+"icon-maskable.png",sizes:"512x512",type:"image/png",purpose:"maskable"}]};
  var l=document.querySelector('link[rel="manifest"]');if(l)l.href="data:application/manifest+json,"+encodeURIComponent(JSON.stringify(m));})();
 const SB="https://gtgnekbrkczlszrwwuaz.supabase.co";
@@ -354,7 +354,7 @@ async function install(){
 }
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
 /* self-update: installed apps resume without reloading, so check for a newer build whenever the app comes back */
-const BUILD="10";
+const BUILD="11";
 async function checkBuild(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j.v&&j.v!==BUILD&&!$("#sheet").classList.contains("on")){const k="marja_reloaded_"+j.v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkBuild()});
 addEventListener("pageshow",checkBuild); setInterval(checkBuild,300000);
@@ -424,7 +424,7 @@ function home(){
   row();row();row();
 }
 function otherSheet(){openSheet(`<h3>فصل ولد ثاني</h3><label class="f"><span>ألصقي رابط فصله من القروب</span><input id="gl" dir="ltr" style="text-align:left" placeholder="https://..."></label><button class="go" onclick="openLink()">فتح</button>`)}
-function openLink(){const v=$("#gl").value.trim();const m=v.match(/[?&]b=([a-z0-9]{6,20})/i)||v.match(/^([a-z0-9]{10})$/i);if(!m){toast("الرابط غير صحيح");return}location.href="?b="+m[1]}
+function openLink(){const v=$("#gl").value.trim();const m=v.match(/[?&]b=([a-z0-9]{6,20})/i)||v.match(/^([a-z0-9]{10})$/i);if(!m){toast("الرابط غير صحيح");return}location.href="?b="+m[1]+(/[?&]own=1/.test(v)?"&own=1":"")}
 function row(){const d=document.createElement("div");d.className="r";d.innerHTML=`<input placeholder="المادة" maxlength="80"><input type="date"><button class="x" onclick="this.parentNode.remove()">×</button>`;$("#rows").appendChild(d)}
 async function createBoard(){
   const cd=$("#cd").value.trim().toUpperCase(); if(!cd){toast("اكتبي كود الشراء");return}
