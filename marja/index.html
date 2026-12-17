@@ -185,7 +185,7 @@ function render(){
   const done=ls.get("marja_done",{});
   let h=`<header>
     <a class="brand" href="./" style="text-decoration:none"><i></i><b>مَرجِع</b> مذاكرة الاختبارات</a>
-    ${(()=>{const mb=ls.get("marja_boards",[]);if(!mb.find(x=>x.s===slug))mb.push({s:slug,t:b.title});return mb.length>1?`<div class="share" style="margin-top:12px">${mb.map(x=>x.s===slug?`<span class="chip dark">${esc(x.t)}</span>`:`<a class="chip" style="text-decoration:none" href="?b=${esc(x.s)}">${esc(x.t)}</a>`).join("")}</div>`:""})()}
+    ${(()=>{const mb=ls.get("marja_boards",[]);if(!mb.find(x=>x.s===slug))mb.push({s:slug,t:b.title});return `<div class="share" style="margin-top:12px">${mb.length>1?mb.map(x=>x.s===slug?`<span class="chip dark">${esc(x.t)}</span>`:`<a class="chip" style="text-decoration:none;color:var(--ink)" href="?b=${esc(x.s)}">${esc(x.t)}</a>`).join(""):""}<button class="chip" style="border-style:dashed" onclick="otherSheet()">+ فصل ولد ثاني</button></div>`})()}
     <h1>${esc(b.title)}</h1>${b.subtitle?`<div class="sub">${esc(b.subtitle)}</div>`:""}
     <div class="share"><button class="chip dark" onclick="share()"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>شاركي الرابط</button>
     ${EXPIRED?"":`<button class="chip" onclick="addExamSheet()">+ مادة</button>`}${installChip()}${bellChip()}</div>
@@ -411,6 +411,7 @@ function home(){
     </div><div class="foot"><a href="https://atharteachers.com/#p/marja" style="color:inherit">مَرجِع من متجر أثر</a></div>`;
   row();row();row();
 }
+function otherSheet(){openSheet(`<h3>فصل ولد ثاني</h3><label class="f"><span>ألصقي رابط فصله من القروب</span><input id="gl" dir="ltr" style="text-align:left" placeholder="https://..."></label><button class="go" onclick="openLink()">فتح</button>`)}
 function openLink(){const v=$("#gl").value.trim();const m=v.match(/[?&]b=([a-z0-9]{6,20})/i)||v.match(/^([a-z0-9]{10})$/i);if(!m){toast("الرابط غير صحيح");return}location.href="?b="+m[1]}
 function row(){const d=document.createElement("div");d.className="r";d.innerHTML=`<input placeholder="المادة" maxlength="80"><input type="date"><button class="x" onclick="this.parentNode.remove()">×</button>`;$("#rows").appendChild(d)}
 async function createBoard(){
