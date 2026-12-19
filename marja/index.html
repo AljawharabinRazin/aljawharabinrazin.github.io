@@ -228,7 +228,7 @@ function item(it,done){
   const isImg=it.url&&/\.(jpe?g|png|webp)(\?|$)/i.test(it.url);
   const inner=`<span class="ic">${isImg?`<img src="${esc(it.url)}" alt="" loading="lazy">`:k.i}</span>
     <span class="tx"><b>${esc(it.title)}</b>${it.note?`<p>${esc(it.note)}</p>`:""}<small>${k.t}${it.author?" · "+esc(it.author):""}</small></span>`;
-  return `<div class="it ${FIRSTSEEN&&!SEEN[it.id]?"new":""}">${it.url?`<a href="${esc(it.url)}" target="_blank" rel="noopener" style="display:contents">${inner}</a>`:inner}
+  return `<div class="it ${FIRSTSEEN&&!SEEN[it.id]?"new":""}">${it.url?(/#parts=/.test(it.url)?`<a href="#" onclick="openParts(this.dataset.u);return false" data-u="${esc(it.url)}" style="display:contents">${inner}</a>`:`<a href="${esc(it.url)}" target="_blank" rel="noopener" style="display:contents">${inner}</a>`):inner}
     ${mine?`<button class="del" onclick="delItem('${it.id}')">حذف</button>`:""}
     <button class="done ${done[it.id]?"on":""}" onclick="tick('${it.id}')" aria-label="ذاكرناه">✓</button></div>`;
 }
@@ -274,13 +274,32 @@ function pickMode(m){
 }
 function pickFile(inp){FILES=[...inp.files];$("#fn").textContent=FILES.length?(FILES.length===1?"✓ "+FILES[0].name:`✓ ${FILES.length} ملفات`):"📎 اضغطي واختاري من الصور أو الملفات"}
 function kindOf(f){const n=f.name.toLowerCase();if((f.type||"").startsWith("image/")||/\.(heic|heif|jpe?g|png|webp)$/.test(n))return"image";if(/\.(pptx?|key)$/.test(n))return"slides";return"worksheet"}
-async function upload(f){
-  if(f.size>25*1024*1024)throw new Error("الملف أكبر من 25MB");
+const PART=45*1024*1024, MAXF=500*1024*1024;
+async function putObj(path,blob,type){
+  const r=await fetch(`${SB}/storage/v1/object/marja/${path}`,{method:"POST",headers:{...H,"Content-Type":type,"x-upsert":"false"},body:blob});
+  if(!r.ok)throw new Error("تعذّر رفع الملف، جربي مرة ثانية");
+}
+async function upload(f,onp){
+  if(f.size>MAXF)throw new Error("الملف أكبر من 500MB");
   const ext=(f.name.split(".").pop()||"bin").toLowerCase().replace(/[^a-z0-9]/g,"");
-  const path=`b/${slug}/${crypto.randomUUID()}.${ext}`;
-  const r=await fetch(`${SB}/storage/v1/object/marja/${path}`,{method:"POST",headers:{...H,"Content-Type":f.type||"application/octet-stream","x-upsert":"false"},body:f});
-  if(!r.ok)throw new Error("تعذّر رفع الملف");
-  return `${SB}/storage/v1/object/public/marja/${path}`;
+  const type=f.type||"application/pdf";
+  const id=crypto.randomUUID();
+  if(f.size<=PART){const path=`b/${slug}/${id}.${ext}`;await putObj(path,f,type);return `${SB}/storage/v1/object/public/marja/${path}`}
+  /* big file: upload in parts, rejoined when opened */
+  const n=Math.ceil(f.size/PART);
+  for(let i=0;i<n;i++){onp&&onp(i+1,n);await putObj(`b/${slug}/${id}.${ext}.p${i}`,f.slice(i*PART,(i+1)*PART),type)}
+  return `${SB}/storage/v1/object/public/marja/b/${slug}/${id}.${ext}.p0#parts=${n}&type=${encodeURIComponent(type)}&name=${encodeURIComponent(f.name.slice(0,80))}`;
+}
+async function openParts(url){
+  const m=url.match(/^(.*)\.p0#parts=(\d+)&type=([^&]*)&name=(.*)$/); if(!m){window.open(url,"_blank");return}
+  const [_,base,n,type,name]=m; const N=+n;
+  openSheet(`<h3>جارٍ تجهيز الملف…</h3><p class="sub" id="pp">الجزء 1 من ${N}</p>`);
+  try{
+    const parts=[];
+    for(let i=0;i<N;i++){$("#pp").textContent=`الجزء ${i+1} من ${N}`;const r=await fetch(`${base}.p${i}`);if(!r.ok)throw 0;parts.push(await r.blob())}
+    const u=URL.createObjectURL(new Blob(parts,{type:decodeURIComponent(type)}));
+    $("#sheet").innerHTML=`<div class="grab"></div><h3>الملف جاهز</h3><a class="go" style="display:block;text-align:center;text-decoration:none" href="${u}" target="_blank" download="${esc(decodeURIComponent(name))}">افتحي الملف</a>`;
+  }catch(e){closeSheet();toast("تعذّر فتح الملف")}
 }
 async function saveItem(eid){
   const ti=$("#ti").value.trim();
@@ -297,7 +316,7 @@ async function saveItem(eid){
   try{
     for(let i=0;i<jobs.length;i++){
       const j=jobs[i]; g.textContent=jobs.length>1?`جارٍ الرفع ${i+1} من ${jobs.length}…`:"جارٍ الإضافة…";
-      if(j.f) j.url=await upload(j.f);
+      if(j.f) j.url=await upload(j.f,(a,b)=>{g.textContent=`جارٍ رفع ${jobs.length>1?`الملف ${i+1}، `:""}الجزء ${a} من ${b}…`});
       const r=await rpc("marja_add_item",{p_slug:slug,p_exam:eid,p_kind:j.kind,p_title:j.title,p_url:j.url||null,p_note:j.note||null,p_author:au||null});
       t[r.id]=r.del_token; SEEN[r.id]=1; if(!first)first=r.id;
     }
@@ -354,7 +373,7 @@ async function install(){
 }
 if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>r.update()).catch(()=>{}));
 /* self-update: installed apps resume without reloading, so check for a newer build whenever the app comes back */
-const BUILD="11";
+const BUILD="12";
 async function checkBuild(){try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});const j=await r.json();if(j.v&&j.v!==BUILD&&!$("#sheet").classList.contains("on")){const k="marja_reloaded_"+j.v;if(!sessionStorage.getItem(k)){sessionStorage.setItem(k,"1");location.reload()}}}catch(e){}}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkBuild()});
 addEventListener("pageshow",checkBuild); setInterval(checkBuild,300000);
