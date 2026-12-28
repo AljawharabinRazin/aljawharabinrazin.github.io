@@ -47,3 +47,4 @@ figure{position:relative}.big{position:absolute;inset:0;display:grid;place-items
 @media(prefers-reduced-motion:reduce){.lk.pop svg,.lk.pop i:after,.big svg{animation-duration:.01s}}
 #works .wk.top{border:4px solid #E3A912}.wk.top em{display:block;position:absolute;top:0;right:0;z-index:1;background:#F7C93A;color:#111;font-style:normal;font-weight:800;padding:4px 14px;border-radius:0 0 0 8px}#lkslot .lk{width:auto;padding:0 4px;margin:4px 0}
 
+#home[hidden]{display:block!important;position:fixed;top:0;right:0;width:1px;height:1px;min-height:0;padding:0;margin:0;overflow:hidden;opacity:0;pointer-events:none}
