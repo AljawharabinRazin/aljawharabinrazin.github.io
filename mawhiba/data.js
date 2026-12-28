@@ -53,7 +53,7 @@ function dl(blob,name){const a=el('a');a.href=URL.createObjectURL(blob);a.downlo
 const load=u=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=u});
 // certificate: 2400x1697 (A4 landscape)
 async function cert(w,base=''){await Promise.all(['400','600','800'].map(x=>document.fonts.load(x+' 40px A','شهادة ١')));
- const [hero,moe,ezz,sg]=await Promise.all(['hero.webp','moe.png','ezz.png','sign.png'].map(x=>load(base+'c/'+x)));
+ const [hero,moe,ezz]=await Promise.all(['hero.webp','moe.png','ezz.png'].map(x=>load(base+'c/'+x)));
  const c=el('canvas');c.width=2400;c.height=1697;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,2400,1697);
  const hw=1010,hh=hw*hero.height/hero.width;x.drawImage(hero,72,1697-69-hh,hw,hh);
  x.strokeStyle='#15544A';x.lineWidth=10;x.strokeRect(48,48,2304,1601);x.lineWidth=3;x.strokeRect(68,68,2264,1561);
@@ -62,7 +62,6 @@ async function cert(w,base=''){await Promise.all(['400','600','800'].map(x=>docu
  x.textAlign='center';x.font='400 34px A,Tahoma';x.fillStyle='#15544A';x.fillText('إدارة تعليم الرياض',1200,190);x.font='600 38px A,Tahoma';x.fillText(SCHOOL,1200,250);
  t('شهادة إنجاز',500,118,800,'#15544A');t('تشهد المدرسة بأن الطالبة',620,42);t(w.name.trim(),755,88,800);t('الصف: '+w.klass.trim(),845,40,400,'#444');
  t('أنجزت مهمة',955,42);t('«'+tname(w)+'»',1060,66,800,'#15544A');t('ضمن مبادرة «موهبة مطلوبة» لدعم الموهوبات',1150,42);t('الفصل الدراسي الأول ١٤٤٨هـ، مع تمنياتنا لها بدوام التميز',1215,36,400,'#444');
- const S=(X2,a,b)=>{x.fillStyle='#444';x.font='400 34px A,Tahoma';x.fillText(a,X2,1345);x.fillStyle='#111';x.font='600 42px A,Tahoma';x.fillText('أ. '+b,X2,1405)};S(1985,'معلمة المبادرة',TEACHER);S(1400,'مديرة المدرسة',HEAD);
- const sw=250;x.drawImage(sg,1985-sw/2,1425,sw,sw*sg.height/sg.width);
+ const S=(X2,a,b)=>{x.fillStyle='#444';x.font='400 34px A,Tahoma';x.fillText(a,X2,1375);x.fillStyle='#111';x.font='600 42px A,Tahoma';x.fillText('أ. '+b,X2,1437)};S(1985,'معلمة المبادرة',TEACHER);S(1400,'مديرة المدرسة',HEAD);
  t('رقم الشهادة: '+serial(w.id)+'     التاريخ: '+hij(new Date(w.at||Date.now())),1585,29,400,'#444',1180);return c}
 async function certPage(w,base=''){const c=await cert(w,base),bl=await new Promise(r=>c.toBlob(r,'image/png'));const d=el('div','cert');const i=pic(URL.createObjectURL(bl));i.alt='شهادة إنجاز باسم '+w.name;const b=el('button','btn full','حفظ الشهادة');b.onclick=()=>save(bl,'شهادة '+w.name.trim().replace(/[\\/:*?"<>|]/g,'')+'.png');d.append(i,b);return d}
