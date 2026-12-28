@@ -1,14 +1,14 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>موهبة مطلوبة</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="اختاري موهبتك، وأنجزي مهمتها، واستلمي شهادتك."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og2.png"><link rel="stylesheet" href="s.css?v=10"></head><body>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="اختاري موهبتك، وأنجزي مهمتها، واستلمي شهادتك."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og2.png"><link rel="stylesheet" href="s.css?v=11"></head><body>
 <div class="w"><div class="logos"><img src="c/moe.png" alt="وزارة التعليم"><p>إدارة تعليم الرياض<br>الثانوية الرابعة والثلاثون بعد المئة</p><img src="c/ezz.png" alt="يا مال العز"></div>
 <main id="home"><div class="hd"><h1>موهبة مطلوبة</h1><p class="sub">المدرسة تبحث عن موهبتك</p><div class="vid" id="vid"><video id="v" src="intro.mp4" poster="intro.jpg" width="720" height="1280" playsinline preload="auto" aria-label="الفيديو التعريفي للمبادرة"></video><button id="vb" type="button" hidden></button></div></div>
-<ol class="how"><li><b>١</b>اختاري موهبتك</li><li><b>٢</b>أنجزي وأرفقي عملك</li><li><b>٣</b>استلمي شهادتك</li></ol><p class="due" id="due" hidden>آخر موعد: الخميس ٢٢ / ٧ / ١٤٤٨هـ</p>
+<ol class="how"><li><b>١</b>اختاري موهبتك</li><li><b>٢</b>أنجزي وأرفقي عملك</li><li><b>٣</b>استلمي شهادتك</li></ol><p class="due" id="due" hidden>تنتهي دورة الترم الأول ٢٢ / ٧</p>
 <button class="btn full" id="see" style="margin-top:16px" hidden></button>
 <h2 class="sec">اضغطي على موهبتك</h2><div class="g" id="grid"></div>
 <section id="mine" hidden><h2 class="sec">شهاداتي</h2><div class="p" id="certs"></div></section>
 <section id="gal" hidden><h2 class="sec">أعمال موهوباتنا</h2><div class="ws" id="works"></div></section></main><main id="pg" hidden></main>
 <footer><div>معلمة المبادرة<b>أ. الجوهرة بن رازن</b></div><div>مديرة المدرسة<b>أ. سلطانة الدويش</b></div></footer></div>
-<script src="data.js?v=10"></script><script>
+<script src="data.js?v=11"></script><script>
 let ups=[],rec=null,busy=false;const home=$('#home'),pg=$('#pg');
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let dev=ls.g('mwh_dev');if(!dev){dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');ls.s('mwh_dev',dev)}
