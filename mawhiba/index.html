@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>موهبة مطلوبة</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="اختاري موهبتك، وأنجزي مهمتها، واستلمي شهادتك."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og2.png"><link rel="stylesheet" href="s.css?v=6"></head><body>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="اختاري موهبتك، وأنجزي مهمتها، واستلمي شهادتك."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og2.png"><link rel="stylesheet" href="s.css?v=7"></head><body>
 <div class="w"><div class="logos"><img src="c/moe.png" alt="وزارة التعليم"><p>إدارة تعليم الرياض<br>الثانوية الرابعة والثلاثون بعد المئة</p><img src="c/ezz.png" alt="يا مال العز"></div>
 <main id="home"><div class="hd"><h1>موهبة مطلوبة</h1><p class="sub">المدرسة تبحث عن موهبتك</p><img src="c/hero.webp" width="1200" height="1440" alt="رأس مرسوم بخطوط حلزونية تخرج منه أدوات المواهب"></div>
 <ol class="how"><li><b>١</b>اختاري موهبتك</li><li><b>٢</b>أنجزي وأرفقي عملك</li><li><b>٣</b>استلمي شهادتك</li></ol><p class="due" id="due" hidden>آخر موعد: الخميس ٢٢ / ٧ / ١٤٤٨هـ</p>
@@ -8,7 +8,7 @@
 <section id="mine" hidden><h2 class="sec">شهاداتي</h2><div class="p" id="certs"></div></section>
 <section id="gal" hidden><h2 class="sec">أعمال موهوباتنا</h2><div class="ws" id="works"></div></section></main><main id="pg" hidden></main>
 <footer><div>معلمة المبادرة<b>أ. الجوهرة بن رازن</b></div><div>مديرة المدرسة<b>أ. سلطانة الدويش</b></div></footer></div>
-<script src="data.js?v=6"></script><script>
+<script src="data.js?v=7"></script><script>
 let ups=[],rec=null,busy=false;const home=$('#home'),pg=$('#pg');
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let dev=ls.g('mwh_dev');if(!dev){dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');ls.s('mwh_dev',dev)}
@@ -27,16 +27,16 @@ function mission(t){ups=[];const own=t.i=='own',p=el('div','p'),tp=el('div','top
  const s2=step(2,'أرفقي عملك'),ways=el('div','ways'),list=el('div','up'),er=el('p','er');er.hidden=true;er.setAttribute('role','alert');
  const err=(m,at)=>{er.textContent=m;er.hidden=!m;if(m){(at||s3).append(er);er.scrollIntoView({block:'center'})}};
  const slots=el('div','ph');
- const draw=()=>{const im=ups.filter(u=>u.t=='img');slots.replaceChildren();[0,1,2].forEach(i=>{const u=im[i],b=el(u?'div':'button','slot'+(u?' full1':''));if(u){b.append(pic(u.url));u.bar=el('u');const x=el('button','','حذف');x.type='button';x.setAttribute('aria-label','حذف الصورة '+ar(i+1));x.onclick=()=>{if(busy)return;ups.splice(ups.indexOf(u),1);draw()};b.append(x,u.bar)}else{b.type='button';b.append(el('b','','+'),el('span','','صورة '+ar(i+1)));b.onclick=()=>{if(!busy)pick('image/*')}}slots.append(b)});
+ const draw=()=>{const im=ups.filter(u=>u.t=='img');slots.replaceChildren();Array.from({length:Math.max(3,im.length+1)},(_,i)=>i).forEach(i=>{const u=im[i],b=el(u?'div':'button','slot'+(u?' full1':''));if(u){b.append(pic(u.url));u.bar=el('u');const x=el('button','','حذف');x.type='button';x.setAttribute('aria-label','حذف الصورة '+ar(i+1));x.onclick=()=>{if(busy)return;ups.splice(ups.indexOf(u),1);draw()};b.append(x,u.bar)}else{b.type='button';b.append(el('b','','+'),el('span','','صورة '+ar(i+1)));b.onclick=()=>{if(!busy)pick('image/*')}}slots.append(b)});
   list.replaceChildren();ups.filter(u=>u.t!='img').forEach(u=>{const d=el('div');if(u.t=='aud'){const a=el('audio');a.controls=true;a.src=u.url;d.append(a)}else d.append(el('span','',KN[u.t]+': '+u.n));u.bar=el('u');const x=el('button','','حذف');x.type='button';x.onclick=()=>{if(busy)return;ups.splice(ups.indexOf(u),1);draw()};d.append(x,u.bar);list.append(d)})};
- const add=async fs=>{err('');for(const q of fs){if(ups.length>=12){err('يمكن إرفاق ١٢ ملفًا كحد أقصى.',s2);break}try{const u=await prep(q);if(u.t=='img'&&ups.filter(x=>x.t=='img').length>=3){err('يمكن إضافة ٣ صور كحد أقصى.',s2);continue}ups.push(u)}catch(e){err(e.message,s2)}}draw()};
+ const add=async fs=>{err('');for(const q of fs){if(ups.length>=100)break;try{const u=await prep(q);ups.push(u)}catch(e){err(e.message,s2)}}draw()};
  const ACC={p:'image/*',v:'video/*',f:'.pdf,.doc,.docx,.ppt,.pptx,.xls,.xlsx,.txt,.zip,.html,.htm,.key,.pages,.mp3,.m4a,.wav'};
  const tl=el('label','','اكتبي عملك هنا'),tx=el('textarea');tx.maxLength=6000;tx.value=ls.g('mwh_t_'+t.i)||'';tx.oninput=()=>ls.s('mwh_t_'+t.i,tx.value);tl.append(tx);tl.hidden=!(t.k[0]=='t'||tx.value);
  const wl=el('div'),lk=el('input'),ll=el('label','','ضعي رابط الصفحة');lk.type='url';lk.dir='ltr';lk.placeholder='https://';lk.maxLength=600;ll.append(lk);const hb=el('button','btn line full','أو اختاري ملف الصفحة HTML');hb.type='button';hb.style.marginTop='10px';wl.append(ll,hb);wl.hidden=true;
  const pick=a=>{const f=el('input');f.type='file';f.multiple=true;f.accept=a;f.style.display='none';document.body.append(f);f.onchange=()=>{add([...f.files]);f.remove()};f.click()};hb.onclick=()=>pick('.html,.htm,.zip');
  [...'vafwt'].forEach(k=>{if(k=='a'&&!(navigator.mediaDevices&&window.MediaRecorder))return;const b=el('button',t.k.includes(k)&&!own?'hot':'');b.type='button';b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+SV[k]+'</svg>';const l=el('span','',WN[k]);b.append(l);
   b.onclick=()=>{if(busy)return;if(k=='t'){tl.hidden=false;tx.focus()}else if(k=='w'){wl.hidden=false;lk.focus()}else if(k=='a')record(b,l,f=>add([f]),m=>err(m,s2));else pick(ACC[k])};ways.append(b)});
- s2.append(el('p','lb2','أضيفي حتى ٣ صور لعملك'),slots,el('p','lb2','أو أرفقي بطريقة أخرى'),ways,list,tl,wl);draw();
+ s2.append(el('p','lb2','أضيفي صور عملك'),slots,el('p','lb2','أو أرفقي بطريقة أخرى'),ways,list,tl,wl);draw();
  const s3=step(3,'بياناتك ثم الإرسال'),f=el('form');f.noValidate=true;const inp=(n,ph,mx)=>{const l=el('label','',n),x=el('input');x.type='text';x.placeholder=ph;x.maxLength=mx;l.append(x);f.append(l);return x};
  const ow=own?inp('اسم موهبتك','مثال: التطريز',60):null;
  const nm=inp('اسمك الثلاثي كما يظهر في الشهادة','',80),kl=inp('الصف والفصل','مثال: ثالث ثانوي ٢',60),idea=inp('فكرة عملك في سطر (اختياري)','',300);nm.value=ls.g('mwh_n')||'';kl.value=ls.g('mwh_k')||'';nm.autocomplete='name';
@@ -46,7 +46,7 @@ function mission(t){ups=[];const own=t.i=='own',p=el('div','p'),tp=el('div','top
  f.onsubmit=async e=>{e.preventDefault();if(busy)return;err('');const c=f.querySelector('[name=c]:checked'),link=lk.value.trim();
   if(rec)return err('أوقفي التسجيل أولًا.',s2);if(!ups.length&&!tx.value.trim()&&!link)return err('أرفقي عملك أولًا.',s2);if(link&&!/^https:\/\/\S+\.\S+/.test(link))return err('الرابط يبدأ بـ https://',s2);
   if(ow&&ow.value.trim().length<2)return err('اكتبي اسم موهبتك.');if(nm.value.trim().split(/\s+/).length<2)return err('اكتبي اسمك الأول والأخير على الأقل.');if(!kl.value.trim())return err('اكتبي صفك.');if(!c)return err('اختاري: هل توافقين على نشر عملك؟');if(!oc.checked)return err('أكّدي أن العمل من إنجازك.');
-  busy=true;sb.disabled=true;try{const todo=ups.filter(u=>!u.p);if(todo.length){sb.textContent='جارٍ رفع الملفات...';const g=await fn({a:'up',dev,ext:todo.map(u=>u.x)});for(let i=0;i<todo.length;i++){sb.textContent='جارٍ رفع '+ar(i+1)+' من '+ar(todo.length);await put(g[i].u,todo[i]);todo[i].p=g[i].p}}
+  busy=true;sb.disabled=true;try{const todo=ups.filter(u=>!u.p);if(todo.length){sb.textContent='جارٍ رفع الملفات...';let g=[];for(let i=0;i<todo.length;i++){if(i%12==0)g=await fn({a:'up',dev,ext:todo.slice(i,i+12).map(u=>u.x)});sb.textContent='جارٍ رفع '+ar(i+1)+' من '+ar(todo.length);await put(g[i%12].u,todo[i]);todo[i].p=g[i%12].p}}
    sb.textContent='جارٍ الإرسال...';const id=await rpc('mwh_submit',{p:{dev,name:nm.value.trim().replace(/\s+/g,' '),klass:kl.value,talent:t.i,own:ow?ow.value:'',idea:idea.value,body:tx.value,link,consent:c.value=='1',files:ups.map(u=>({p:u.p,n:u.n,t:u.t})),thumb:(ups.find(u=>u.th)||{}).th||''}});
    const w={id,at:Date.now(),name:nm.value.trim().replace(/\s+/g,' '),klass:kl.value,talent:t.i,own:ow?ow.value.trim():''};ls.s('mwh_n',nm.value);ls.s('mwh_k',kl.value);ls.s('mwh_t_'+t.i,'');let l=[];try{l=JSON.parse(ls.g('mwh_certs')||'[]')}catch(e){}l.unshift(w);ls.s('mwh_certs',JSON.stringify(l));mine();done(w)}
   catch(x){err(x.message=='limit'?'وصلتِ إلى الحد المسموح. تواصلي مع معلمتك.':'لم يصل العمل. تأكدي من الاتصال، ثم اضغطي الإرسال مرة أخرى.');sb.disabled=false;sb.textContent='إرسال العمل واستلام الشهادة'}busy=false};
