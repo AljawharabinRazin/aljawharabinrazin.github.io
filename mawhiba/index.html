@@ -1,0 +1,65 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>موهبة مطلوبة</title>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#12352E"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="المدرسة تبحث عنكِ. اختاري موهبتك وأنجزي مهمتها اليوم."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og.png"><link rel="stylesheet" href="s.css"></head><body>
+<div class="w"><main id="home"><header><h1>المدرسة تبحث عنكِ</h1><p class="sub">اختاري موهبتك، وأنجزي مهمتها في أقل من ساعة</p><p class="due" id="due" hidden>التسليم حتى نهاية الأربعاء ٣٠ ديسمبر</p></header>
+<div class="bar" id="bar"></div><div class="g" id="grid"></div>
+<section id="gal" hidden><h2>أعمال موهوباتنا</h2><div class="g" id="works" style="padding-top:16px"></div></section></main><main id="pg" hidden></main></div>
+<script src="data.js"></script><script>
+let g='',ups=[],rec=null,busy=false;const home=$('#home'),pg=$('#pg');
+const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+let dev=ls.g('mwh_dev');if(!dev){dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');ls.s('mwh_dev',dev)}
+$('#due').hidden=Date.now()>Date.parse('2026-12-30T23:59:59+03:00');
+function bar(){const b=$('#bar');b.replaceChildren();[['','كل المواهب'],...G].forEach(([k,n])=>{const c=el('button','chip',n);c.setAttribute('aria-pressed',k==g);c.onclick=()=>{g=k;bar();grid()};b.append(c)});const r=el('button','chip','اختاري لي');r.onclick=()=>{const l=T.filter(t=>!g||t.g==g);go(l[Math.random()*l.length|0].i)};b.append(r)}
+function grid(){const b=$('#grid');b.replaceChildren();T.filter(t=>!g||t.g==g).forEach((t,i)=>{const c=el('button','t'+([0,3].includes(i%4)?' y':''));c.append(el('small','','مطلوبة'),el('b','',t.n),el('span','',t.d),el('i','',ar(t.m)+' دقيقة'));c.onclick=()=>go(t.i);b.append(c)})}
+const go=h=>{location.hash=h};
+function stop(){if(rec){const r=rec;rec=null;r.cancel()}}
+function route(){stop();const h=location.hash.slice(1),t=T.find(x=>x.i==h),v=/^w(\d+)$/.exec(h);home.hidden=!!(t||v);pg.hidden=!(t||v);pg.replaceChildren();scrollTo(0,0);if(t)mission(t);else if(v)work(+v[1])}
+function back(){const b=el('button','back','→ كل المواهب');b.onclick=()=>go('');return b}
+function mission(t){ups=[];const p=el('div','p');p.append(el('span','','مطلوبة'),el('h1','',t.n),el('p','',t.d));const o=el('ol');t.s.forEach((s,i)=>{const l=el('li');l.append(el('b','',ar(i+1)),el('span','',s));o.append(l)});p.append(o);
+ const f=el('form');f.noValidate=true;p.append(el('h2','','سلّمي عملك'),f);const add=(n,x)=>{const l=el('label','',n);l.append(x);x.style.marginTop='6px';x.style.fontWeight=400;f.append(l);return x};
+ const inp=(n,ph,mx,ty)=>{const x=el('input');x.type=ty||'text';x.placeholder=ph||'';x.maxLength=mx;return add(n,x)};
+ const nm=inp('الاسم','',80),kl=inp('الصف','مثال: ثالث ثانوي ٢',60);nm.value=ls.g('mwh_n')||'';kl.value=ls.g('mwh_k')||'';nm.autocomplete='name';
+ const idea=inp('فكرة عملي في سطر','',300);
+ let tx=el('textarea');tx.maxLength=6000;tx.value=ls.g('mwh_t_'+t.i)||'';tx.oninput=()=>ls.s('mwh_t_'+t.i,tx.value);
+ const txt=()=>add(t.k=='t'?'اكتبي عملك هنا':'نص أو شرح (اختياري)',tx);
+ if(t.k[0]=='t')txt();
+ f.append(el('div','lb',t.k=='t'?'إرفاق صورة أو ملف (اختياري)':'أرفقي عملك'));const rw=el('div','row');f.append(rw);
+ const fi=el('input');fi.type='file';fi.multiple=true;fi.accept='image/*,application/pdf,audio/*';fi.hidden=true;const fb=el('button','btn line','صورة أو ملف');fb.type='button';fb.onclick=()=>fi.click();rw.append(fb,fi);
+ const list=el('div','up'),er=el('p','er');er.hidden=true;er.setAttribute('role','alert');const err=m=>{er.textContent=m;er.hidden=!m;if(m)er.scrollIntoView({block:'center'})};
+ const draw=()=>{list.replaceChildren();ups.forEach((u,i)=>{const d=el('div');d.append(u.k=='pdf'?el('span','',u.n):media(u.u));const x=el('button','','حذف');x.type='button';x.onclick=()=>{ups.splice(i,1);draw()};d.append(x);list.append(d)})};
+ fi.onchange=async()=>{err('');for(const q of [...fi.files]){if(ups.length>=3){err('يمكن إرفاق ثلاثة ملفات كحد أقصى.');break}try{ups.push(await load(q))}catch(e){err(e.message)}}fi.value='';draw()};
+ if(t.k.includes('r')&&navigator.mediaDevices&&window.MediaRecorder){const rb=el('button','btn','تسجيل صوتي');rb.type='button';rb.onclick=()=>record(rb,u=>{ups.push(u);draw()},err);rw.prepend(rb)}
+ f.append(list);if(t.k[0]!='t')txt();
+ const lk=inp('رابط العمل (اختياري، للفيديو مثلًا)','https://',600,'url');lk.dir='ltr';
+ const ot=inp('موهبة أخرى أتقنها (اختياري)','',200);
+ f.append(el('div','lb','هل توافقين على نشر عملك باسمك في هذه الصفحة؟'));const cr=el('div','row');[['1','نعم، أوافق'],['0','لا، للمعلمة فقط']].forEach(([v,n])=>{const l=el('label','opt'),r=el('input');r.type='radio';r.name='c';r.value=v;l.append(r,n);cr.append(l)});f.append(cr);
+ const ow=el('label','opt');ow.style.marginTop='14px';const oc=el('input');oc.type='checkbox';ow.append(oc,el('span','','أنجزت العمل بنفسي، وذكرت أي مصدر أو أداة استعنت بها'));f.append(ow);
+ f.append(er);const sb=el('button','btn full','إرسال العمل');sb.style.marginTop='20px';f.append(sb);
+ f.onsubmit=async e=>{e.preventDefault();if(busy)return;err('');const c=f.querySelector('[name=c]:checked'),link=lk.value.trim();
+  if(rec)return err('أوقفي التسجيل أولًا.');
+  if(nm.value.trim().length<2)return err('اكتبي اسمك.');if(!kl.value.trim())return err('اكتبي صفك.');
+  if(!ups.length&&!tx.value.trim()&&!link)return err('أرفقي عملك أو اكتبيه.');
+  if(link&&!/^https:\/\//.test(link))return err('الرابط يبدأ بـ https://');
+  if(!c)return err('اختاري: هل توافقين على نشر عملك؟');if(!oc.checked)return err('أكّدي أن العمل من إنجازك.');
+  if(ups.reduce((a,u)=>a+u.u.length,0)>6800000)return err('حجم الملفات كبير. احذفي أحدها أو ضعي رابطًا.');
+  busy=true;sb.disabled=true;sb.textContent='جارٍ الإرسال...';
+  try{await rpc('mwh_submit',{p:{dev,name:nm.value,klass:kl.value,talent:t.i,idea:idea.value,body:tx.value,link,other:ot.value,consent:c.value=='1',files:ups.map(u=>u.u),thumb:(ups.find(u=>u.t)||{}).t||''}});
+   ls.s('mwh_n',nm.value);ls.s('mwh_k',kl.value);ls.s('mwh_t_'+t.i,'');done(t)}
+  catch(x){err(x.message=='limit'?'وصلتِ إلى الحد المسموح. تواصلي مع معلمتك.':'لم يصل العمل. تأكدي من الاتصال ثم اضغطي إرسال مرة أخرى.');sb.disabled=false;sb.textContent='إرسال العمل'}busy=false};
+ pg.append(back(),p)}
+function done(t){pg.replaceChildren();const p=el('div','p');p.style.marginTop='60px';p.append(el('h1','','وصل عملك'),el('p','','شكرًا لكِ. استلمت معلمتك عملك في إعلان «'+t.n+'».'));const b=el('button','btn full','اختيار موهبة أخرى');b.style.marginTop='22px';b.onclick=()=>go('');p.append(b);pg.append(p);scrollTo(0,0)}
+const rd=b=>new Promise((y,n)=>{const r=new FileReader();r.onload=()=>y(r.result);r.onerror=()=>n(new Error('تعذرت قراءة الملف.'));r.readAsDataURL(b)});
+async function load(q){if(q.type.startsWith('image/')||/\.(heic|heif|jpe?g|png|webp)$/i.test(q.name)){const u=URL.createObjectURL(q),i=new Image();i.src=u;try{await i.decode()}catch(e){throw new Error('تعذر فتح الصورة. جربي لقطة شاشة لها.')}
+  const z=(s,k)=>{const r=Math.min(1,s/Math.max(i.naturalWidth,i.naturalHeight)),c=el('canvas');c.width=i.naturalWidth*r;c.height=i.naturalHeight*r;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(i,0,0,c.width,c.height);return c.toDataURL('image/jpeg',k)};
+  const o={k:'img',u:z(1600,.82),t:z(420,.7),n:q.name};URL.revokeObjectURL(u);return o}
+ if(q.type=='application/pdf'||q.type.startsWith('audio/')){if(q.size>4e6)throw new Error('الملف أكبر من ٤ ميجابايت. ضعي رابطًا بدلًا منه.');return{k:q.type=='application/pdf'?'pdf':'audio',u:await rd(q),n:q.name}}
+ throw new Error('المسموح: صورة أو PDF أو صوت. للفيديو ضعي رابطًا.')}
+async function record(b,ok,err){if(rec){rec.end();return}if(ups.length>=3)return err('يمكن إرفاق ثلاثة ملفات كحد أقصى.');err('');let st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){return err('اسمحي باستخدام الميكروفون، أو أرفقي ملفًا صوتيًا.')}
+ const m=['audio/mp4','audio/webm'].find(x=>MediaRecorder.isTypeSupported(x)),r=new MediaRecorder(st,m?{mimeType:m,audioBitsPerSecond:64000}:{}),ch=[];let s=0,drop=false;const max=120;
+ const end=()=>{clearInterval(iv);if(r.state!='inactive')r.stop()};rec={end,cancel(){drop=true;end()}};b.textContent='إيقاف ٠:٠٠';
+ const iv=setInterval(()=>{s++;b.textContent='إيقاف '+ar((s/60|0)+':'+String(s%60).padStart(2,'0'));if(s>=max)end()},1000);
+ r.ondataavailable=e=>e.data.size&&ch.push(e.data);r.onstop=async()=>{st.getTracks().forEach(x=>x.stop());rec=null;b.textContent='تسجيل صوتي';if(!drop&&ch.length)ok({k:'audio',u:await rd(new Blob(ch,{type:(r.mimeType||m||'audio/mp4').split(';')[0]})),n:''})};r.start()}
+async function work(id){const p=el('div','p md');p.append(el('p','','جارٍ التحميل...'));pg.append(back(),p);try{const w=await rpc('mwh_view',{p_id:id});p.replaceChildren();if(!w)return p.append(el('p','','هذا العمل غير متاح.'));
+ p.append(el('span','',(T.find(t=>t.i==w.talent)||{}).n||''),el('h2','',w.name),el('p','nt',w.klass));if(w.idea)p.append(el('p','',w.idea));w.files.forEach(u=>p.append(media(u)));if(w.body)p.append(el('div','tx',w.body));if(w.link)p.append(safeLink(w.link))}catch(e){p.replaceChildren(el('p','','تعذر التحميل. حاولي مرة أخرى.'))}}
+async function gallery(){try{const l=await rpc('mwh_gallery');if(!l.length)return;$('#gal').hidden=false;l.forEach(w=>{const b=el('button','wk');if(w.thumb){const i=el('img');i.src=w.thumb;i.alt='';i.loading='lazy';b.append(i)}else b.append(el('div','q',w.body||w.idea||'استمعي إلى العمل'));const p=el('p');p.append(el('b','',w.name),(T.find(t=>t.i==w.talent)||{}).n||'');b.append(p);b.onclick=()=>go('w'+w.id);$('#works').append(b)})}catch(e){}}
+bar();grid();addEventListener('hashchange',route);route();gallery();
+</script></body></html>
