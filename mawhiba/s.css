@@ -47,4 +47,3 @@ figure{position:relative}.big{position:absolute;inset:0;display:grid;place-items
 @media(prefers-reduced-motion:reduce){.lk.pop svg,.lk.pop i:after,.big svg{animation-duration:.01s}}
 #works .wk.top{border:4px solid #E3A912}.wk.top em{display:block;position:absolute;top:0;right:0;z-index:1;background:#F7C93A;color:#111;font-style:normal;font-weight:800;padding:4px 14px;border-radius:0 0 0 8px}#lkslot .lk{width:auto;padding:0 4px;margin:4px 0}
 
-.two{display:flex;gap:10px;margin:14px auto 16px;max-width:460px}.two .btn{flex:1;margin:0;padding-inline:8px}#goL{background:var(--r);border-color:var(--r);color:#fff}
