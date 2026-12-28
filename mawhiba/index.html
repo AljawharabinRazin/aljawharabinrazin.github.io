@@ -1,14 +1,14 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>موهبة مطلوبة</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="اختاري موهبتك، وأنجزي مهمتها، واستلمي شهادتك."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og2.png"><link rel="stylesheet" href="s.css?v=8"></head><body>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="اختاري موهبتك، وأنجزي مهمتها، واستلمي شهادتك."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og2.png"><link rel="stylesheet" href="s.css?v=9"></head><body>
 <div class="w"><div class="logos"><img src="c/moe.png" alt="وزارة التعليم"><p>إدارة تعليم الرياض<br>الثانوية الرابعة والثلاثون بعد المئة</p><img src="c/ezz.png" alt="يا مال العز"></div>
-<main id="home"><div class="hd"><h1>موهبة مطلوبة</h1><p class="sub">المدرسة تبحث عن موهبتك</p><img src="c/hero.webp" width="1200" height="1440" alt="رأس مرسوم بخطوط حلزونية تخرج منه أدوات المواهب"></div>
+<main id="home"><div class="hd"><h1>موهبة مطلوبة</h1><p class="sub">المدرسة تبحث عن موهبتك</p><div class="vid" id="vid"><video id="v" src="intro.mp4" poster="intro.jpg" width="720" height="1280" playsinline preload="auto" aria-label="الفيديو التعريفي للمبادرة"></video><button id="vb" type="button" hidden></button></div></div>
 <ol class="how"><li><b>١</b>اختاري موهبتك</li><li><b>٢</b>أنجزي وأرفقي عملك</li><li><b>٣</b>استلمي شهادتك</li></ol><p class="due" id="due" hidden>آخر موعد: الخميس ٢٢ / ٧ / ١٤٤٨هـ</p>
 <button class="btn full" id="see" style="margin-top:16px" hidden></button>
 <h2 class="sec">اضغطي على موهبتك</h2><div class="g" id="grid"></div>
 <section id="mine" hidden><h2 class="sec">شهاداتي</h2><div class="p" id="certs"></div></section>
 <section id="gal" hidden><h2 class="sec">أعمال موهوباتنا</h2><div class="ws" id="works"></div></section></main><main id="pg" hidden></main>
 <footer><div>معلمة المبادرة<b>أ. الجوهرة بن رازن</b></div><div>مديرة المدرسة<b>أ. سلطانة الدويش</b></div></footer></div>
-<script src="data.js?v=8"></script><script>
+<script src="data.js?v=9"></script><script>
 let ups=[],rec=null,busy=false;const home=$('#home'),pg=$('#pg');
 const ls={g(k){try{return localStorage.getItem(k)}catch(e){return null}},s(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 let dev=ls.g('mwh_dev');if(!dev){dev=Array.from(crypto.getRandomValues(new Uint8Array(12)),x=>x.toString(16).padStart(2,'0')).join('');ls.s('mwh_dev',dev)}
@@ -69,4 +69,16 @@ async function record(b,l,ok,err){if(rec){rec.end();return}err('');let st;try{st
 async function work(id){const p=el('div','p');p.append(el('p','','جارٍ التحميل...'));pg.append(back(),p);try{const w=await fn({a:'read',id});p.replaceChildren(el('h2','',w.name),el('p','nt',w.klass+'، '+tname(w)));if(w.idea)p.append(el('p','',w.idea));w.files.forEach(f=>p.append(media(f)));if(w.body)p.append(el('div','tx',w.body));if(w.link)p.append(safeLink(w.link))}catch(e){p.replaceChildren(el('p','',e.message=='none'?'هذا العمل غير متاح.':'تعذر التحميل. حاولي مرة أخرى.'))}}
 rpc('mwh_gallery').then(l=>{if(!l.length)return;$('#gal').hidden=false;$('#see').hidden=false;$('#see').textContent='شاهدي أعمال موهوباتنا ('+ar(l.length)+')';l.forEach(w=>{const b=el('button','wk');b.append(w.thumb?pic(w.thumb):el('div','q',w.body||w.idea||'اضغطي لعرض العمل'));const p=el('p');p.append(el('b','',w.name),tname(w));b.append(p);b.onclick=()=>go('w'+w.id);$('#works').append(b)});if(location.hash=='#works')setTimeout(toW,300)}).catch(()=>{});
 addEventListener('hashchange',route);route();mine();
+// intro video: starts with sound; where the browser forbids that, it starts silent and the first tap turns the sound on
+(()=>{const v=$('#v'),b=$('#vb');let want=true,seen=true,over=false;
+ const ui=()=>{b.hidden=!(over||v.muted||v.paused);b.textContent=over?'إعادة المشاهدة':v.paused?'تشغيل الفيديو':'اضغطي لتشغيل الصوت'};
+ const start=async()=>{v.muted=false;try{await v.play()}catch(e){v.muted=true;v.loop=true;try{await v.play()}catch(e){}}ui()};
+ const sound=()=>{if(home.hidden)return;want=true;over=false;v.loop=false;v.muted=false;v.currentTime=0;v.play().catch(()=>{}).then(ui);ui()};
+ b.onclick=e=>{e.stopPropagation();sound()};v.onclick=e=>{e.stopPropagation();if(v.muted||over)sound();else if(v.paused){want=true;v.play()}else{want=false;v.pause()}ui()};
+ v.onended=()=>{over=true;ui()};v.onplay=v.onpause=v.onvolumechange=ui;
+ let y=0;const first=e=>{if(!v.muted){off();return}if(e.target.closest('button,a,#vid'))return;off();sound()},ts=e=>{y=e.touches[0].clientY},te=e=>{if(Math.abs(e.changedTouches[0].clientY-y)<10)first(e)},off=()=>{removeEventListener('click',first);removeEventListener('touchend',te)};
+ addEventListener('click',first);addEventListener('touchstart',ts,{passive:true});addEventListener('touchend',te);
+ const sync=()=>{const on=seen&&!home.hidden&&!document.hidden;if(!on)v.pause();else if(want&&!over&&v.paused&&v.currentTime>0)v.play().catch(()=>{})};
+ new IntersectionObserver(e=>{seen=e[0].isIntersecting;sync()},{threshold:.25}).observe(v);addEventListener('hashchange',sync);document.addEventListener('visibilitychange',sync);
+ if(!home.hidden)start();else{const h=()=>{if(!home.hidden){removeEventListener('hashchange',h);start()}};addEventListener('hashchange',h);ui()}})();
 </script></body></html>
