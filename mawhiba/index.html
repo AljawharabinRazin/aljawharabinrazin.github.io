@@ -1,5 +1,5 @@
 <!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>موهبة مطلوبة</title>
-<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="اختاري موهبتك، وأنجزي مهمتها، واستلمي شهادتك."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og2.png"><link rel="stylesheet" href="s.css?v=20"></head><body>
+<meta name="robots" content="noindex"><meta name="theme-color" content="#ffffff"><meta property="og:title" content="موهبة مطلوبة"><meta property="og:description" content="اختاري موهبتك، وأنجزي مهمتها، واستلمي شهادتك."><meta property="og:image" content="https://aljawharabinrazin.github.io/mawhiba/og2.png"><link rel="stylesheet" href="s.css?v=22"></head><body><div id="wel" role="dialog" aria-modal="true" aria-label="موهبة مطلوبة" tabindex="-1" hidden><img class="bk" src="intro.jpg" alt=""><img class="ps" src="intro.jpg" alt="موهبة مطلوبة، الثانوية الرابعة والثلاثون بعد المئة"><button id="ent" type="button">ادخلي</button></div>
 <div class="w"><div class="logos"><img src="c/moe.png" alt="وزارة التعليم"><p>إدارة تعليم الرياض<br>الثانوية الرابعة والثلاثون بعد المئة</p><img src="c/ezz.png" alt="يا مال العز"></div>
 <main id="home"><div class="hd"><h1>موهبة مطلوبة</h1><p class="sub">المدرسة تبحث عن موهبتك</p><button class="btn full" id="see" style="margin:14px 0 16px" type="button" hidden></button><div class="vid" id="vid"><video id="v" src="intro.mp4" poster="intro.jpg" width="720" height="1280" playsinline loop preload="auto" aria-label="الفيديو التعريفي للمبادرة"></video></div></div>
 <ol class="how"><li><b>١</b>اختاري موهبتك</li><li><b>٢</b>أنجزي وأرفقي عملك</li><li><b>٣</b>استلمي شهادتك</li></ol><p class="due" id="due" hidden>تنتهي دورة الترم الأول ٢٢ / ٧</p>
@@ -77,22 +77,23 @@ function addLike(id){const w=GL.find(x=>x.id==id),t=$('#lkslot');if(!w||!t||t.fi
  // double tap on a picture likes it, as in the apps
  let last=0;t.parentNode.onclick=e=>{const f=e.target.closest('figure');if(!f||e.target.tagName!='IMG')return;const n=Date.now();if(n-last<380){last=0;const h=el('div','big');h.innerHTML=HEART;f.append(h);setTimeout(()=>h.remove(),900);if(!w.mine)b.click()}else last=n}}
 addEventListener('hashchange',route);route();mine();
-// intro video: always playing, wherever the visitor scrolls or goes in the page. Browsers forbid sound before the first touch, so it starts silent there and the first tap anywhere turns it on.
+// intro video: always playing with its sound, wherever the visitor scrolls or goes in the page. Phones forbid sound before a tap, so where that rule applies a welcome screen takes that tap: «ادخلي» opens the page with the sound already on.
 // It gives way only while a student's own clip plays or a recording runs, then carries on.
-(()=>{const v=$('#v');let want=true,hold=new Set(),armed=false,y=0,at=0;
+(()=>{const v=$('#v'),W=$('#wel');let want=true,hold=new Set(),on=false,at=0;
  const ok=()=>want&&!hold.size&&!document.hidden;
- const go=async()=>{if(!ok()){v.pause();return}try{await v.play();if(v.muted)arm()}catch(e){if(!ok()||e.name=='AbortError')return;v.muted=true;arm();try{await v.play()}catch(e){}}};
- const tap=()=>{if(!ok())return;at=Date.now();const m=v.muted;v.muted=false;if(m)v.currentTime=0;v.play().then(off,()=>{v.muted=true;v.play().catch(()=>{})})};
- const ts=e=>{y=e.touches[0].clientY},te=e=>{if(Math.abs(e.changedTouches[0].clientY-y)<10)tap()};
- const arm=()=>{if(armed)return;armed=true;addEventListener('click',tap,true);addEventListener('keydown',tap,true);addEventListener('touchstart',ts,{passive:true,capture:true});addEventListener('touchend',te,true)};
- const off=()=>{armed=false;removeEventListener('click',tap,true);removeEventListener('keydown',tap,true);removeEventListener('touchstart',ts,true);removeEventListener('touchend',te,true)};
- v.onclick=()=>{if(armed||v.muted||Date.now()-at<700)return;want=v.paused;go()};
- v.onpause=()=>{if(ok())setTimeout(()=>{if(ok()&&v.paused)go()},250)};
- const h=(k,on)=>{on?hold.add(k):hold.delete(k);go()};
+ const go=async()=>{if(!ok()){v.pause();return}try{await v.play()}catch(e){if(ok()&&e.name!='AbortError')arm()}};
+ // must run inside the tap itself, with nothing awaited before play()
+ const tap=()=>{if(on||!ok())return;at=Date.now();v.muted=false;v.volume=1;if(v.currentTime>1)v.currentTime=0;v.play().then(()=>{on=true;off()},()=>{if(ok()){v.muted=true;v.play().catch(()=>{})}})};
+ const E=['click','keydown','touchend'];let armed=false;const arm=()=>{on=false;if(armed)return;armed=true;E.forEach(n=>addEventListener(n,tap,true))},off=()=>{armed=false;E.forEach(n=>removeEventListener(n,tap,true))};
+ const enter=()=>{W.classList.add('bye');document.documentElement.classList.remove('lock');setTimeout(()=>W.remove(),420)};
+ $('#ent').onclick=()=>{tap();enter()};
+ v.onclick=()=>{if(!on||Date.now()-at<700)return;want=v.paused;go()};
+ v.onpause=()=>{if(on&&ok())setTimeout(()=>{if(ok()&&v.paused)go()},250)};
+ const h=(k,x)=>{x?hold.add(k):hold.delete(k);go()};
  document.addEventListener('play',e=>{if(e.target!=v&&!e.target.muted)h(e.target,true)},true);
  ['pause','ended','emptied'].forEach(n=>document.addEventListener(n,e=>{if(e.target!=v&&hold.has(e.target))h(e.target,false)},true));
  addEventListener('hashchange',()=>setTimeout(()=>{hold.forEach(m=>{if(m!='rec'&&!m.isConnected){m.pause();hold.delete(m)}});go()},0));
  addEventListener('mwh-rec',e=>h('rec',e.detail));
- document.addEventListener('visibilitychange',go);
- v.muted=false;go()})();
+ document.addEventListener('visibilitychange',()=>{if(on)go()});
+ v.muted=false;v.play().then(()=>{on=true;W.remove()},()=>{v.muted=true;v.play().catch(()=>{});arm();W.hidden=false;document.documentElement.classList.add('lock');W.focus({preventScroll:true})})})();
 </script></body></html>
